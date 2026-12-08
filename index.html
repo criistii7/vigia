@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vigía">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Vigía · prototipo iOS 27</title>
+<style>
+:root{
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --sfd:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --sfr:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --amber:#FFB340;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{color:var(--foreground,#ececf1);-webkit-font-smoothing:antialiased}
+body.standalone{background:#0e0e11;padding:32px;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ---------- escenario ---------- */
+.stage{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.devwrap{flex:none;width:calc(426px * var(--k,1));height:calc(898px * var(--k,1))}
+.device{width:426px;height:898px;padding:12px;border-radius:70px;transform:scale(var(--k,1));transform-origin:0 0;position:relative;
+  background:linear-gradient(155deg,#5a5a60 0%,#242427 20%,#141416 55%,#2e2e32 82%,#4c4c52 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.10),inset 0 0 0 5px #0a0a0b,0 40px 80px -30px rgba(0,0,0,.55)}
+.side{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#1d1d20,#56565c)}
+.side.l1{left:-3px;top:150px;height:30px}.side.l2{left:-3px;top:204px;height:58px}.side.l3{left:-3px;top:274px;height:58px}
+.side.r1{right:-3px;top:226px;height:92px;background:linear-gradient(270deg,#1d1d20,#56565c)}
+.side.r2{right:-3px;top:430px;height:50px;background:linear-gradient(270deg,#1d1d20,#56565c)}
+
+/* ---------- teléfono y tokens ---------- */
+.phone{--st:54px;--sbo:24px;container-type:inline-size;width:402px;height:874px;border-radius:58px;overflow:hidden;position:relative;isolation:isolate;
+  font-family:var(--sf);color:var(--label);background:var(--bg);font-size:17px;line-height:1.3;letter-spacing:-.2px;user-select:none;-webkit-user-select:none}
+.phone[data-theme=dark]{
+  --bg:#000;--surface:#1C1C1E;--surface2:#2C2C2E;--sheet:#1C1C1E;
+  --fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.16);--fillS:rgba(120,120,128,.38);
+  --label:#fff;--label2:rgba(235,235,245,.64);--label3:rgba(235,235,245,.38);--sep:rgba(84,84,88,.55);
+  --accent:#FFB340;--onaccent:#221300;--accentSoft:rgba(255,179,64,.16);--accentGlow:rgba(255,160,50,.22);
+  --free:#30D158;--freeSoft:rgba(48,209,88,.15);--alert:#FF6961;--alertSoft:rgba(255,105,97,.15);
+  --glass:rgba(46,46,50,.44);--glassT:rgba(30,30,33,.92);--glassEdge:rgba(255,255,255,.16);--glassHi:rgba(255,255,255,.13);--glassSh:rgba(0,0,0,.42);
+  --tabOn:rgba(255,255,255,.13);--segOn:#5B5B60;--dim:rgba(0,0,0,.55);
+  --nt:rgba(40,40,46,.50);--ntT:rgba(28,28,31,.93);--ntInk:#fff;--ntInk2:rgba(255,255,255,.72)}
+.phone[data-theme=light]{
+  --bg:#F2F2F7;--surface:#fff;--surface2:#F2F2F7;--sheet:#F2F2F7;
+  --fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.08);--fillS:rgba(120,120,128,.22);
+  --label:#000;--label2:rgba(60,60,67,.64);--label3:rgba(60,60,67,.40);--sep:rgba(60,60,67,.18);
+  --accent:#B35C00;--onaccent:#fff;--accentSoft:rgba(179,92,0,.10);--accentGlow:rgba(255,166,60,.26);
+  --free:#1A7F37;--freeSoft:rgba(26,127,55,.10);--alert:#C4271D;--alertSoft:rgba(196,39,29,.09);
+  --glass:rgba(255,255,255,.58);--glassT:rgba(250,250,252,.95);--glassEdge:rgba(0,0,0,.07);--glassHi:rgba(255,255,255,.95);--glassSh:rgba(0,0,0,.10);
+  --tabOn:rgba(0,0,0,.07);--segOn:#fff;--dim:rgba(0,0,0,.32);
+  --nt:rgba(246,246,250,.62);--ntT:rgba(246,246,250,.95);--ntInk:#000;--ntInk2:rgba(0,0,0,.62)}
+.phone[data-glass=tinted]{--glass:var(--glassT);--nt:var(--ntT)}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px var(--glassEdge),inset 0 1px 0 var(--glassHi),0 10px 28px -8px var(--glassSh)}
+
+/* ---------- capa de sistema ---------- */
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 50px;z-index:95;pointer-events:none;color:var(--label)}
+.sb .t{font:600 17px/1 var(--sf);letter-spacing:-.3px}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.phone.wall .sb{color:#fff}
+.phone.wall .sb .t{visibility:hidden}
+.phone.la-on .sb{display:none}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:19px;background:#000;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;padding:0 9px;transition:width .35s cubic-bezier(.3,1.3,.5,1)}
+.island .il{display:none;align-items:center;gap:7px;color:#fff;font:600 13px/1 var(--sf);letter-spacing:-.1px}
+.island.live{width:236px}
+.island.live .il{display:flex}
+.island .il .pg{font-variant-numeric:tabular-nums;color:var(--amber)}
+.island .il svg{display:block}
+.homeind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:139px;height:5px;border-radius:3px;background:var(--label);z-index:110;opacity:.9}
+.phone.wall .homeind{background:#fff}
+
+/* ---------- pantallas ---------- */
+.scr{position:absolute;inset:0;display:none;z-index:1;background:var(--bg)}
+.scr.on{display:block;animation:fadein .22s ease}
+.scr.push{animation:pushin .3s cubic-bezier(.2,.8,.2,1)}
+.scr.under{z-index:0;transform:scale(.93) translateY(6px);border-radius:40px;overflow:hidden;filter:brightness(.85);animation:none}
+@keyframes fadein{from{opacity:.4}to{opacity:1}}
+@keyframes pushin{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;padding:calc(var(--st) + 2px) 16px 124px}
+.scroll::-webkit-scrollbar{display:none}
+.navbar{position:absolute;top:0;left:0;right:0;height:calc(var(--st) + 44px);padding-top:calc(var(--st) + 2px);display:flex;align-items:center;justify-content:center;font:600 17px/1 var(--sf);
+  z-index:30;opacity:0;pointer-events:none;transition:opacity .18s;
+  background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.scr.scrolled .navbar{opacity:1}
+
+.top{display:flex;align-items:center;justify-content:space-between;height:46px}
+.eyebrow{font:600 13px/1 var(--sf);color:var(--label2);text-transform:uppercase;letter-spacing:.1px}
+.lt{font:700 34px/41px var(--sfd);letter-spacing:.1px;margin:0 0 4px}
+.sub{font:400 15px/20px var(--sf);color:var(--label2);letter-spacing:-.25px;text-wrap:pretty}
+.sub b{font-weight:600;color:var(--label)}
+.iconbtn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--label);flex:none}
+.iconbtn svg{width:21px;height:21px}
+.iconbtn.sm{width:36px;height:36px;border-radius:18px;background:var(--fill2)}
+.iconbtn.sm svg{width:18px;height:18px}
+.iconbtn.saved{color:var(--accent)}
+.sp{flex:1}
+.meta{font:500 13px/1.2 var(--sf);color:var(--label2);letter-spacing:-.1px}
+
+.card{background:var(--surface);border-radius:24px;padding:16px}
+.tap{cursor:pointer;transition:transform .12s ease}
+.tap:active{transform:scale(.985)}
+.h2{display:flex;align-items:baseline;justify-content:space-between;font:700 21px/26px var(--sfd);margin:28px 4px 10px;letter-spacing:.1px}
+.h2 a{font:400 16px/1 var(--sf);color:var(--accent);cursor:pointer}
+.h2.sm{font-size:17px;margin-top:22px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;font:600 12.5px/1 var(--sf);letter-spacing:-.1px;background:var(--fill2);color:var(--label2);white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.chip.acc{background:var(--accentSoft);color:var(--accent)}
+.chip.free{background:var(--freeSoft);color:var(--free)}
+.chip.alert{background:var(--alertSoft);color:var(--alert)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+.btn{height:44px;padding:0 18px;border-radius:22px;font:600 15px/1 var(--sf);letter-spacing:-.25px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.btn.pri{background:var(--accent);color:var(--onaccent)}
+.btn.tin{background:var(--accentSoft);color:var(--accent)}
+.btn.pla{background:var(--fill);color:var(--label)}
+.btn.sm{height:36px;padding:0 14px;font-size:14.5px}
+.btn.grow{flex:1}
+
+.seg{display:flex;padding:3px;border-radius:19px;background:var(--fill);margin:14px 0 10px}
+.seg button{flex:1;height:32px;border-radius:16px;font:600 13.5px/1 var(--sf);color:var(--label);letter-spacing:-.15px;text-align:center}
+.seg button.on{background:var(--segOn);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.seg.mini{margin:0;width:170px}
+.seg.mini button{height:28px;font-size:13px}
+
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px}
+.chips::-webkit-scrollbar{display:none}
+.fchip{height:34px;padding:0 13px;border-radius:17px;font:500 14.5px/1 var(--sf);letter-spacing:-.2px;background:var(--fill2);color:var(--label);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex:none}
+.fchip small{font:600 12.5px/1 var(--sf);color:var(--label2)}
+.fchip.on{background:var(--label);color:var(--bg)}
+.fchip.on small{color:inherit;opacity:.65}
+
+/* filas */
+.group{background:var(--surface);border-radius:22px;overflow:hidden;margin-top:10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;position:relative;cursor:pointer}
+.row+.row::before{content:"";position:absolute;top:0;left:70px;right:0;height:.5px;background:var(--sep)}
+.row:active{background:var(--fill2)}
+.tile{width:44px;height:44px;border-radius:12px;background:var(--fill2);display:grid;place-items:center;flex:none;color:var(--label)}
+.tile svg{width:23px;height:23px}
+.tile.alert{background:var(--alertSoft);color:var(--alert)}
+.tile.lg{width:64px;height:64px;border-radius:16px}
+.tile.lg svg{width:32px;height:32px}
+.tile.sm{width:30px;height:30px;border-radius:9px}
+.tile.sm svg{width:17px;height:17px}
+.rt{flex:1;min-width:0}
+.rt b{display:block;font:600 16px/21px var(--sf);letter-spacing:-.35px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt span{display:block;font:400 14px/19px var(--sf);color:var(--label2);letter-spacing:-.2px;text-wrap:pretty}
+.rt i{display:flex;align-items:center;gap:4px;font:500 12.5px/16px var(--sf);color:var(--label3);font-style:normal;margin-top:3px;letter-spacing:-.1px}
+.rt i.warn{color:var(--alert)}
+.rt i svg{width:12px;height:12px}
+.chev{color:var(--label3);width:16px;height:16px;flex:none}
+
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .trk{stroke:var(--fillS)}
+.ring .val{stroke:var(--accent)}
+.ring b{position:relative;font-family:var(--sfr);font-weight:600;font-variant-numeric:tabular-nums;color:var(--label);letter-spacing:-.3px}
+
+.foot{font:400 12.5px/17px var(--sf);color:var(--label3);margin:10px 6px 0;letter-spacing:-.1px;text-wrap:pretty}
+
+/* ---------- Hoy ---------- */
+.sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hero{position:relative;overflow:hidden;background:var(--surface);border-radius:26px;padding:16px 18px 16px}
+.hero::before{content:"";position:absolute;top:-130px;right:-110px;width:330px;height:330px;background:radial-gradient(closest-side,var(--accentGlow),transparent);pointer-events:none}
+.hero>*{position:relative}
+.hero-top{display:flex;align-items:center;gap:8px}
+.hero-t{font:700 23px/28px var(--sfd);letter-spacing:.1px;margin:10px 0 6px;text-wrap:balance}
+.hero-p{font:400 15px/20px var(--sf);color:var(--label2);letter-spacing:-.25px;text-wrap:pretty}
+.kicker{font:600 12.5px/1 var(--sf);color:var(--label2);text-transform:uppercase;letter-spacing:.3px;margin:14px 0 2px}
+.ul{list-style:none;display:grid;gap:7px;margin-top:8px}
+.ul li{display:flex;gap:9px;font:400 15px/20px var(--sf);letter-spacing:-.25px;text-wrap:pretty}
+.ul li svg{flex:none;width:17px;height:17px;color:var(--accent);margin-top:2px}
+.hero-f{display:flex;align-items:center;gap:8px;margin-top:16px}
+.dl{margin-top:12px}
+.dl h3{font:600 17px/22px var(--sf);letter-spacing:-.4px;margin:10px 0 4px}
+.dl p{font:400 15px/20px var(--sf);color:var(--label2);letter-spacing:-.25px;margin-bottom:12px;text-wrap:pretty}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tilecard{background:var(--surface);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tilecard b{font:600 16px/20px var(--sf);letter-spacing:-.35px;margin-top:4px}
+.tilecard span.d{font:400 13.5px/18px var(--sf);color:var(--label2);letter-spacing:-.15px;flex:1;text-wrap:pretty}
+.end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:30px 0 6px;color:var(--label2);font:400 14px/19px var(--sf)}
+.end b{color:var(--label);font:600 16px/21px var(--sf)}
+.endic{width:34px;height:34px;border-radius:17px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center;margin-bottom:4px}
+.endic svg{width:18px;height:18px}
+.wave{display:none;gap:2px;align-items:center;height:14px}
+.wave i{width:2.5px;border-radius:2px;background:currentColor;animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(1){height:6px}.wave i:nth-child(2){height:12px;animation-delay:.15s}.wave i:nth-child(3){height:8px;animation-delay:.3s}.wave i:nth-child(4){height:13px;animation-delay:.45s}
+@keyframes wv{50%{transform:scaleY(.45)}}
+.playing .wave{display:inline-flex}
+
+/* ---------- ficha ---------- */
+.dtop{position:absolute;top:var(--st);left:12px;right:12px;display:flex;gap:10px;z-index:30}
+.dhead{display:flex;gap:14px;align-items:center;margin-top:52px}
+.dkind{font:600 13px/1 var(--sf);color:var(--accent);text-transform:uppercase;letter-spacing:.2px}
+.dt{font:700 27px/32px var(--sfd);letter-spacing:.1px;margin:5px 0 3px;text-wrap:balance}
+.dby{font:400 14px/19px var(--sf);color:var(--label2);letter-spacing:-.2px}
+.dfit{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 16px}
+.dfit .dtx b{display:block;font:600 17px/22px var(--sf);letter-spacing:-.4px}
+.dfit .dtx span{display:block;font:400 14px/19px var(--sf);color:var(--label2);letter-spacing:-.2px}
+.dwarn{display:flex;gap:8px;align-items:center;margin-top:10px;padding:11px 14px;border-radius:16px;background:var(--alertSoft);color:var(--alert);font:600 14px/19px var(--sf);letter-spacing:-.2px}
+.dwarn svg{width:17px;height:17px;flex:none}
+.dh{font:700 19px/24px var(--sfd);margin:24px 2px 8px;letter-spacing:.1px}
+.dp{font:400 16px/22px var(--sf);letter-spacing:-.3px;color:var(--label);text-wrap:pretty}
+.kv .srow{min-height:46px}
+.kv .srow span:last-child{color:var(--label2);text-align:right}
+.kv .ok{color:var(--free)!important}.kv .ko{color:var(--alert)!important}
+.code{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:16px;padding:6px 6px 6px 14px}
+.code code{flex:1;font:500 13.5px/1.35 var(--mono);color:var(--label);letter-spacing:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.dsrc{font:400 13px/18px var(--sf);color:var(--label3);margin:16px 4px 0;letter-spacing:-.1px}
+.dsrc b{font-weight:600;color:var(--label2)}
+.actionbar{position:absolute;left:14px;right:14px;bottom:var(--sbo);height:62px;border-radius:31px;display:flex;gap:8px;padding:9px;z-index:40}
+.actionbar .btn{height:44px}
+.actionbar .btn.tin{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}
+.fadeb{position:absolute;left:0;right:0;bottom:0;height:136px;pointer-events:none;z-index:35;background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 70%,transparent) 45%,color-mix(in srgb,var(--bg) 94%,transparent) 100%)}
+
+/* ---------- noticias ---------- */
+.story h2{font:700 21px/26px var(--sfd);letter-spacing:.1px;margin:12px 0 4px;text-wrap:balance}
+.story p{font:400 15px/20px var(--sf);color:var(--label2);letter-spacing:-.25px;text-wrap:pretty}
+.inl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.stf{display:flex;align-items:center;gap:8px;margin-top:14px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:46px 26px 10px;gap:8px}
+.empty .em{width:58px;height:58px;border-radius:29px;background:var(--fill2);display:grid;place-items:center;color:var(--label2);margin-bottom:4px}
+.empty .em svg{width:28px;height:28px}
+.empty b{font:600 18px/23px var(--sf);letter-spacing:-.4px}
+.empty p{font:400 15px/20px var(--sf);color:var(--label2);letter-spacing:-.25px;margin-bottom:8px;text-wrap:pretty}
+
+/* ---------- proyectos ---------- */
+.proj{margin-top:12px;padding:16px 16px 6px}
+.proj h3{font:600 18px/23px var(--sf);letter-spacing:-.45px}
+.proj .stk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.proj .n{font:600 12.5px/1 var(--sf);color:var(--label2);text-transform:uppercase;letter-spacing:.3px;margin:6px 0 2px}
+.mini{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:.5px solid var(--sep);cursor:pointer}
+.mini:first-of-type{border-top:0}
+.mini>b{flex:1;font:500 15px/20px var(--sf);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addp{margin-top:12px;border:1.5px dashed var(--fillS);border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;color:var(--label2);font:400 14.5px/19px var(--sf);letter-spacing:-.2px}
+.addp b{display:block;color:var(--accent);font:600 16px/21px var(--sf);letter-spacing:-.3px}
+.addp .tile{background:var(--accentSoft);color:var(--accent)}
+
+/* ---------- preguntar ---------- */
+.chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.q{align-self:flex-end;max-width:84%;background:var(--accent);color:var(--onaccent);padding:10px 14px;border-radius:20px 20px 6px 20px;font:500 16px/21px var(--sf);letter-spacing:-.3px}
+.ans{background:var(--surface);border-radius:22px 22px 22px 6px;padding:14px 14px 12px;max-width:100%}
+.ans>p{font:400 15.5px/21px var(--sf);letter-spacing:-.3px;text-wrap:pretty}
+.ans .group{background:var(--surface2);margin-top:10px;border-radius:16px}
+.ans .row{padding:10px 12px}
+.ans .row+.row::before{left:66px}
+.ans .src{font:400 12.5px/17px var(--sf);color:var(--label3);margin-top:10px}
+.sugs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sugs button{background:var(--fill2);border-radius:18px;padding:9px 14px;font:500 15px/20px var(--sf);letter-spacing:-.3px;color:var(--accent)}
+.searchbar{position:absolute;left:14px;right:14px;bottom:var(--sbo);display:flex;gap:10px;z-index:40}
+.searchbar .mt{width:54px;height:54px;border-radius:27px;display:grid;place-items:center;color:var(--label)}
+.searchbar .mt svg{width:24px;height:24px}
+.searchbar .field{flex:1;height:54px;border-radius:27px;display:flex;align-items:center;gap:9px;padding:0 18px;color:var(--label2);font:400 17px/1 var(--sf);letter-spacing:-.4px}
+.searchbar .field svg{width:20px;height:20px;flex:none}
+.searchbar .field span{flex:1}
+
+/* ---------- barra de pestañas (iOS 26–27) ---------- */
+.tabbar{position:absolute;left:16px;right:16px;bottom:var(--sbo);height:62px;display:flex;gap:10px;z-index:40}
+.tabs{flex:1;display:flex;align-items:center;border-radius:31px;padding:4px}
+.tab{flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 10.5px/1 var(--sf);letter-spacing:-.05px;color:var(--label);text-align:center}
+.tab svg{width:25px;height:25px}
+.tab.on{background:var(--tabOn);color:var(--accent)}
+.sbtn{width:62px;height:62px;border-radius:31px;display:grid;place-items:center;color:var(--label);flex:none}
+.sbtn svg{width:24px;height:24px}
+
+/* ---------- hojas ---------- */
+.dimmer{position:absolute;inset:0;background:var(--dim);z-index:80;display:none}
+.dimmer.on{display:block;animation:fadein .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:90;background:var(--sheet);border-radius:38px 38px 0 0;padding:8px 16px 40px;display:none;max-height:86%;overflow:auto;scrollbar-width:none}
+.sheet.on{display:block;animation:up .32s cubic-bezier(.2,.9,.25,1)}
+@keyframes up{from{transform:translateY(60%)}to{transform:none}}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--fillS);margin:0 auto 10px}
+.shh{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:8px}
+.shh b{font:600 17px/1 var(--sf);letter-spacing:-.4px}
+.link{color:var(--accent);font:400 17px/1 var(--sf);letter-spacing:-.4px;min-width:72px}
+.link.strong{font-weight:600;text-align:right}
+.shl{font:400 13px/1 var(--sf);color:var(--label2);text-transform:uppercase;letter-spacing:.2px;margin:10px 4px 7px}
+.shtext{background:var(--surface);border-radius:16px;padding:13px 14px;font:400 16px/22px var(--sf);letter-spacing:-.3px;outline:none;user-select:text;-webkit-user-select:text;text-wrap:pretty}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;font:400 16.5px/21px var(--sf);letter-spacing:-.35px;position:relative}
+.srow+.srow::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.srow .val{color:var(--label2)}
+.srow small{display:block;font:400 13px/17px var(--sf);color:var(--label2);letter-spacing:-.1px;margin-top:1px}
+.srow .lbl{padding:9px 0}
+.sw{width:51px;height:31px;border-radius:16px;background:var(--fillS);position:relative;flex:none;transition:background .2s;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18),0 1px 1px rgba(0,0,0,.12);transition:left .2s}
+.sw.on{background:var(--accent)}
+.sw.on::after{left:22px}
+.slider{position:relative;height:28px;flex:1;max-width:150px}
+.slider .tr{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:var(--fillS)}
+.slider .fl{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--accent)}
+.slider .kn{position:absolute;top:0;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.stepper{display:flex;align-items:center;gap:12px;font:600 16px/1 var(--sf)}
+.stepper span{min-width:10px;text-align:center;font-variant-numeric:tabular-nums}
+.stepper button{width:30px;height:30px;border-radius:15px;background:var(--fill);font:500 19px/1 var(--sf);display:grid;place-items:center}
+.preview{margin-top:4px}
+.preview .ntc{position:static;margin:0}
+
+/* ---------- bloqueo y pantalla de inicio ---------- */
+.wallp{position:absolute;inset:0;
+  background:radial-gradient(130% 62% at 12% 108%,rgba(255,164,60,.62) 0%,rgba(255,118,40,.20) 34%,transparent 62%),
+             radial-gradient(90% 55% at 92% -8%,rgba(64,86,160,.55) 0%,transparent 62%),
+             linear-gradient(180deg,#0a0f24 0%,#080a14 52%,#140c08 100%)}
+.lkdate{position:absolute;top:70px;left:0;right:0;text-align:center;font:600 21px/1 var(--sf);color:rgba(255,255,255,.88);letter-spacing:-.3px}
+.lktime{position:absolute;top:84px;left:0;right:0;text-align:center;font:600 108px/1.02 var(--sfr);color:rgba(255,255,255,.93);letter-spacing:-3px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.lkw{position:absolute;top:212px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.lkw .rect{width:196px;height:72px;border-radius:18px;padding:9px 12px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
+.lkw .rect b{display:flex;align-items:center;gap:6px;font:600 13px/1 var(--sf);letter-spacing:-.1px}
+.lkw .rect span{display:block;font:500 13px/17px var(--sf);color:rgba(255,255,255,.82);margin-top:5px;letter-spacing:-.15px}
+.lkw .circ{width:72px;height:72px;border-radius:36px;background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff}
+.lkw .circ .ring .trk{stroke:rgba(255,255,255,.25)}.lkw .circ .ring .val{stroke:#fff}.lkw .circ .ring b{color:#fff}
+.ntc{position:absolute;left:10px;right:10px;border-radius:26px;padding:13px 14px 13px 13px;display:flex;gap:11px;background:var(--nt);color:var(--ntInk);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.ntc .ap{flex:none;width:38px;height:38px}
+.ntc .bd{flex:1;min-width:0}
+.ntc .hd{display:flex;align-items:baseline;gap:8px}
+.ntc .hd b{flex:1;font:600 15px/20px var(--sf);letter-spacing:-.3px}
+.ntc .hd time{font:400 13px/1 var(--sf);color:var(--ntInk2);flex:none}
+.ntc .s2{font:600 14px/19px var(--sf);letter-spacing:-.2px;color:var(--ntInk2)}
+.ntc p{font:400 15px/20px var(--sf);letter-spacing:-.3px;text-wrap:pretty}
+.ntc .lv{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--sf);text-transform:uppercase;letter-spacing:.35px;color:var(--ntInk2);margin-bottom:5px}
+.ntc .lv svg{width:12px;height:12px}
+.lkw .circ .cnt{display:flex;flex-direction:column;align-items:center;line-height:1}
+.lkw .circ .cnt small{font:700 10px/1 var(--sf);letter-spacing:.4px;opacity:.75}
+.lkw .circ .cnt b{font:600 25px/1 var(--sfr);margin-top:2px}
+.ntgroup{position:absolute;left:10px;right:10px}
+.ntgroup .edge{position:absolute;height:30px;bottom:-9px;left:12px;right:12px;border-radius:0 0 22px 22px;background:var(--nt);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:.75;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.ntgroup .edge.e2{bottom:-17px;left:24px;right:24px;opacity:.45}
+.stack1,.stack2{position:absolute;left:22px;right:22px;height:20px;border-radius:0 0 22px 22px;background:var(--nt);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:.7}
+.stack2{left:34px;right:34px;opacity:.45}
+.sumc{position:absolute;left:10px;right:10px;border-radius:26px;padding:14px;background:var(--nt);color:var(--ntInk);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.sumc .k{display:flex;justify-content:space-between;font:600 12px/1 var(--sf);text-transform:uppercase;letter-spacing:.35px;color:var(--ntInk2)}
+.sumc h4{font:700 19px/24px var(--sfd);margin:7px 0 3px;letter-spacing:.1px}
+.sumc p{font:400 14.5px/19px var(--sf);color:var(--ntInk2);letter-spacing:-.25px;text-wrap:pretty}
+.sumc .ics{display:flex;gap:6px;margin-top:10px}
+.sumc .ics span{width:28px;height:28px;border-radius:8px;background:rgba(127,127,127,.22);display:grid;place-items:center}
+.sumc .ics svg{width:16px;height:16px}
+.lkb{position:absolute;bottom:40px;width:50px;height:50px;border-radius:25px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lkb svg{width:22px;height:22px}
+.lkb.l{left:46px}.lkb.r{right:46px}
+
+.la{position:absolute;top:10px;left:11px;right:11px;height:116px;border-radius:46px;background:#000;color:#fff;z-index:100;padding:16px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.la .r1{display:flex;align-items:center;gap:11px}
+.la .r1 b{display:block;font:600 15px/19px var(--sf);letter-spacing:-.3px}
+.la .r1 span{display:block;font:400 13px/17px var(--sf);color:rgba(255,255,255,.65)}
+.la .r1 .st{margin-left:auto;font:600 22px/1 var(--sfr);color:var(--amber);font-variant-numeric:tabular-nums}
+.la .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
+.la .bar i{display:block;height:100%;width:50%;border-radius:3px;background:var(--amber)}
+.wg{position:absolute;border-radius:24px;padding:14px;background:var(--nt);color:var(--ntInk);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.wg .wh{display:flex;align-items:center;gap:7px;font:600 13px/1 var(--sf);letter-spacing:-.1px}
+.wg .wh small{margin-left:auto;font:500 12px/1 var(--sf);color:var(--ntInk2)}
+.wg .wr{display:flex;align-items:center;gap:10px;margin-top:10px}
+.wg .wr .wtx b{display:block;font:600 14px/18px var(--sf);letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg .wr .wtx span{display:block;font:400 12.5px/16px var(--sf);color:var(--ntInk2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg .ring .trk{stroke:rgba(127,127,127,.3)}
+.wg .ring b{color:var(--ntInk)}
+.wg.small h5{font:700 17px/21px var(--sfd);margin-top:10px;letter-spacing:.1px}
+.wg.small p{font:400 12.5px/16px var(--sf);color:var(--ntInk2);margin-top:4px}
+.wg .big{font:700 40px/1 var(--sfr);letter-spacing:-1px;margin-top:12px;color:var(--alert)}
+.apps{position:absolute;left:19px;right:19px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:14px;text-align:center}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11.5px/1 var(--sf);color:#fff;letter-spacing:-.1px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.app .ai{width:64px;height:64px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)}
+.app .ai svg{width:30px;height:30px}
+.app .ai.vg svg{width:64px;height:64px}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;height:94px;border-radius:38px;display:flex;justify-content:space-around;align-items:center;padding:0 10px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.dock .ai{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)}
+.dock .ai svg{width:28px;height:28px}
+.cal{font-family:var(--sf);line-height:1}
+.cal small{display:block;font:600 10px/1 var(--sf);color:#ff6b5e;letter-spacing:.3px}
+.cal b{display:block;font:400 30px/1 var(--sf);margin-top:2px}
+
+/* ---------- panel lateral ---------- */
+.panel{flex:1 1 280px;max-width:360px;min-width:250px;color:var(--foreground,#ececf1);font-size:14px;line-height:1.45}
+.peb{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground,#9b9ba5)}
+.pbrand{display:flex;gap:12px;align-items:center;margin:10px 0 16px}
+.pbrand b{display:block;font-size:22px;font-weight:700;letter-spacing:-.3px}
+.pbrand span{display:block;font-size:13px;color:var(--muted-foreground,#9b9ba5)}
+.pnav{list-style:none;display:grid;gap:2px;margin:0 0 14px}
+.pnav button{width:100%;display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;font-size:13.5px;color:var(--foreground,#ececf1)}
+.pnav button:hover{background:color-mix(in srgb,var(--foreground,#fff) 6%,transparent)}
+.pnav .n{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--foreground,#fff) 9%,transparent);flex:none}
+.pnav button.on{background:color-mix(in srgb,var(--foreground,#fff) 9%,transparent);font-weight:600}
+.pnav button.on .n{background:var(--amber);color:#221300}
+.pnotes{border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;padding:12px 14px;background:var(--card,rgba(255,255,255,.03))}
+.pnotes h3{font-size:14px;font-weight:600;margin-bottom:2px}
+.pnotes p{font-size:13px;line-height:1.5;color:var(--muted-foreground,#a3a3ad);margin-top:7px;text-wrap:pretty}
+.pnotes p b{color:var(--foreground,#ececf1);font-weight:600}
+.pctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}
+.pseg{display:flex;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:9px;overflow:hidden}
+.pseg button{padding:5px 11px;font-size:12.5px;color:var(--foreground,#ececf1)}
+.pseg button.on{background:color-mix(in srgb,var(--foreground,#fff) 13%,transparent);font-weight:600}
+.pfoot{font-size:11.5px;color:var(--muted-foreground,#9b9ba5);margin-top:14px;line-height:1.5;text-wrap:pretty}
+
+/* ---------- modo captura ---------- */
+body.bare{padding:0;background:#000;overflow:hidden}
+body.bare .panel{display:none}
+body.bare .devwrap{width:402px;height:874px}
+body.bare .device{width:402px;height:874px;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+body.bare .side{display:none}
+body.bare .phone{border-radius:0}
+
+/* ---------- modo app: abierto en un iPhone ---------- */
+html.appmode,html.appmode body{height:100%;overflow:hidden;overscroll-behavior:none;background:#000;-webkit-text-size-adjust:100%}
+body.app .panel{display:none}
+body.app .stage{display:block}
+body.app .devwrap{width:100vw;height:100vh;height:100dvh}
+body.app .device{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+body.app .side,body.app .sb,body.app .homeind{display:none}
+body.app .phone{width:100%;height:100%;border-radius:0;--st:max(env(safe-area-inset-top),10px);--sbo:max(24px,calc(env(safe-area-inset-bottom) - 10px));-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none}
+body.app .phone.wall{background:#000}
+body.app .island{top:max(8px,calc(env(safe-area-inset-top) - 51px))}
+body.app .island.live{width:214px}
+body.app #s-lock,body.app #s-widgets{inset:auto;left:50%;top:50%;width:402px;height:874px;transform:translate(-50%,-50%) scale(var(--fitk,1))}
+.only-app{display:none}
+body.app .only-app{display:block}
+.lkhint{position:absolute;left:24px;right:24px;text-align:center;font:500 13px/17px var(--sf);color:rgba(255,255,255,.66);letter-spacing:-.1px;pointer-events:none;text-wrap:balance}
+.lkhint.b{bottom:52px}
+.lkhint.t{top:16px}
+body.app.inst .lkhint.t{display:none}
+body.app:not(.inst) .lkhint.b{display:none}
+
+@container (max-width: 385px){ .nx{display:none} }
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="vgbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b30"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+    <radialGradient id="vgglow" cx=".5" cy=".64" r=".5"><stop offset="0" stop-color="#FFB340" stop-opacity=".55"/><stop offset="1" stop-color="#FFB340" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="stage" id="stage">
+  <div class="devwrap" id="devwrap">
+    <div class="device" id="device">
+      <i class="side l1"></i><i class="side l2"></i><i class="side l3"></i><i class="side r1"></i><i class="side r2"></i>
+      <div class="phone" id="phone" data-theme="dark" data-glass="clear">
+
+        <!-- barra de estado e isla -->
+        <div class="sb"><span class="t">13:41</span><span class="ic" id="sbic"></span></div>
+        <div class="island" id="island"><span class="il" id="ilL"></span><span class="il" id="ilR"></span></div>
+
+        <!-- 1 · BLOQUEO -->
+        <section class="scr" id="s-lock">
+          <div class="wallp"></div>
+          <div class="lkdate">martes, 8 de diciembre</div>
+          <div class="lktime">13:41</div>
+          <div class="lkw">
+            <div class="rect"><b><span data-icon="vigia16"></span>Vigía</b><span>1 imprescindible · 6 para ti<br>Claude Design: 6 días</span></div>
+            <div class="circ"><span class="cnt"><small>HOY</small><b>7</b></span></div>
+          </div>
+          <article class="ntc tap" style="top:316px" data-go="hoy">
+            <span class="ap" data-icon="vigia38"></span>
+            <div class="bd">
+              <div class="lv"><i data-ic="clock"></i>Imprescindible</div>
+              <div class="hd"><b>Hermes 1.0 ya está aquí</b><time>hace 18 min</time></div>
+              <div class="s2">Tienes la 0.23.1</div>
+              <p>Bandeja para tus rutinas, /mcp para tus conectores y subagentes que retoman el trabajo tras una caída.</p>
+            </div>
+          </article>
+          <div class="ntgroup" style="top:476px">
+            <i class="edge e2"></i><i class="edge e1"></i>
+            <article class="ntc tap" style="position:relative;left:0;right:0" data-go="radar">
+              <span class="ap" data-icon="vigia38"></span>
+              <div class="bd">
+                <div class="hd"><b>3 plugins nuevos para Webs y Vídeo</b><time>11:05</time></div>
+                <p>design-review, hype y klieg: sin cuentas de pago y compatibles con tu Hermes.</p>
+              </div>
+            </article>
+          </div>
+          <article class="sumc tap" style="top:600px" data-go="noticias">
+            <div class="k"><span>Tu resumen de las 9:00</span><span>5 avisos</span></div>
+            <h4>Qwen4 abierto y gratis, FLUX 3.1 a mitad de precio</h4>
+            <p>Y además: Claude Haiku 5.5, Sonnet 4.6 sale hoy del selector y la web de Claude Design cierra el 14 dic.</p>
+          </article>
+          <div class="lkhint t only-app">Para verla a pantalla completa: Compartir › Añadir a pantalla de inicio</div><div class="lkhint b only-app">Toca un aviso para abrir Vigía</div>
+          <span class="lkb l"><i data-ic="torch"></i></span><span class="lkb r"><i data-ic="camera"></i></span>
+        </section>
+
+        <!-- 2 · HOY -->
+        <section class="scr" id="s-hoy" data-tab="hoy"><div class="fadeb"></div>
+          <div class="navbar">Hoy</div>
+          <div class="scroll">
+            <div class="top"><span class="eyebrow">Martes 8 dic</span><button class="iconbtn glass" data-go="avisos" aria-label="Avisos"><i data-ic="bell"></i></button></div>
+            <h1 class="lt">Hoy</h1>
+            <div class="sumrow"><p class="sub">7 novedades para ti · 4 min</p><button class="btn tin sm" id="listen"><span class="pl"><i data-ic="play"></i></span><span class="wave"><i></i><i></i><i></i><i></i></span><span class="lb">Escuchar<span class="nx"> · 3 min</span></span></button></div>
+
+            <article class="hero tap" data-open="hermes-1">
+              <div class="hero-top"><span class="chip acc">Imprescindible</span><span class="meta"><span class="nx">Hermes · </span>hace 18 min</span><span class="sp"></span><span class="ring-slot" data-v="97" data-s="46"></span></div>
+              <h2 class="hero-t">Hermes 1.0 «Olympus» ya está aquí</h2>
+              <p class="hero-p">Nuevo Desktop y Webapp, conectores MCP desde una sola pantalla y un catálogo de plugins casi tres veces más grande.</p>
+              <div class="kicker">Lo que cambia para ti</div>
+              <ul class="ul">
+                <li><i data-ic="check"></i><span>Tus rutinas dejan sus resultados en una Bandeja</span></li>
+                <li><i data-ic="check"></i><span>Con /mcp enciendes y apagas herramientas de cada conector</span></li>
+                <li><i data-ic="check"></i><span>Los subagentes retoman el trabajo tras una caída</span></li>
+              </ul>
+              <div class="hero-f"><span class="chip"><span class="dot"></span>Tienes la 0.23.1</span><span class="sp"></span><button class="btn pri sm" data-open="hermes-1">Ver novedades</button><button class="iconbtn sm save" aria-label="Guardar"><i data-ic="bookmark"></i></button></div>
+            </article>
+
+            <article class="card dl tap" data-open="claude-design-cierre">
+              <div class="hero-top"><span class="chip alert"><i data-ic="clock"></i>Quedan 6 días</span><span class="meta">Claude · aviso con plazo</span></div>
+              <h3>La web de Claude Design cierra el 14 dic</h3>
+              <p>Claude Design pasa a vivir dentro de Claude. Mueve o descarga tus proyectos de claude.ai/design antes de esa fecha.</p>
+              <button class="btn tin sm" id="remind"><i data-ic="bell"></i><span>Recordármelo el 12 dic</span></button>
+            </article>
+
+            <div class="h2">Para tus proyectos <a data-go="proyectos">Ver todo</a></div>
+            <div class="chips" id="hoychips"></div>
+            <div class="group" id="hoylist"></div>
+
+            <div class="h2">Gratis esta semana</div>
+            <div class="tiles" id="hoyfree"></div>
+
+            <div class="end"><span class="endic"><i data-ic="check"></i></span><b>Estás al día</b><span>Lo siguiente llega en tu resumen de las 19:00.</span></div>
+          </div>
+        </section>
+
+        <!-- 3 · RADAR -->
+        <section class="scr" id="s-radar" data-tab="radar"><div class="fadeb"></div>
+          <div class="navbar">Radar</div>
+          <div class="scroll">
+            <div class="top"><span class="eyebrow">Hermes y Claude</span><button class="iconbtn glass" aria-label="Filtros"><i data-ic="sliders"></i></button></div>
+            <h1 class="lt">Radar</h1>
+            <p class="sub" id="radarsub"></p>
+            <div class="seg" id="radarseg"><button class="on" data-v="plugins">Plugins</button><button data-v="conectores">Conectores</button><button data-v="funciones">Funciones</button></div>
+            <div class="chips" id="radarchips">
+              <button class="fchip on" data-sort>Por encaje</button>
+              <button class="fchip" data-f="gratis">Gratis</button>
+              <button class="fchip" data-f="compat">Funciona con tu Hermes</button>
+              <button class="fchip" data-f="oficial">Oficiales</button>
+            </div>
+            <div class="group" id="radarlist"></div>
+            <p class="foot" id="radarfoot"></p>
+          </div>
+        </section>
+
+        <!-- 4 · FICHA -->
+        <section class="scr" id="s-detalle"><div class="fadeb"></div>
+          <div class="dtop"><button class="iconbtn glass" data-back aria-label="Atrás"><i data-ic="chevL"></i></button><span class="sp"></span><button class="iconbtn glass save" aria-label="Guardar"><i data-ic="bookmark"></i></button><button class="iconbtn glass" aria-label="Compartir"><i data-ic="share"></i></button></div>
+          <div class="scroll" id="det"></div>
+          <div class="actionbar glass"><button class="btn pri grow" data-sheet="send" id="ctaMain"><i data-ic="send"></i><span>Enviar a Hermes</span></button><button class="btn tin" data-sheet="tell"><i data-ic="mega"></i>Cuéntalo</button></div>
+        </section>
+
+        <!-- 5 · NOTICIAS -->
+        <section class="scr" id="s-noticias" data-tab="noticias"><div class="fadeb"></div>
+          <div class="navbar">Noticias</div>
+          <div class="scroll">
+            <div class="top"><span class="eyebrow">Del 1 al 8 de diciembre</span><span></span></div>
+            <h1 class="lt">Noticias</h1>
+            <div class="seg" id="newsseg"><button class="on" data-v="todo">Todo</button><button data-v="modelos">Modelos</button><button data-v="gratis">Gratis</button><button data-v="investigacion">Ciencia</button></div>
+            <div id="newsbody"></div>
+          </div>
+        </section>
+
+        <!-- 6 · PROYECTOS -->
+        <section class="scr" id="s-proyectos" data-tab="proyectos"><div class="fadeb"></div>
+          <div class="navbar">Proyectos</div>
+          <div class="scroll">
+            <div class="top"><span class="eyebrow">Tu filtro personal</span><button class="iconbtn glass" aria-label="Añadir proyecto"><i data-ic="plus"></i></button></div>
+            <h1 class="lt">Proyectos</h1>
+            <p class="sub">Cada novedad se cruza con lo que estás construyendo.</p>
+            <div id="projlist"></div>
+            <div class="addp tap"><span class="tile"><i data-ic="plus"></i></span><div><b>Añadir proyecto</b>Descríbelo con tus palabras o enlaza su carpeta de Hermes.</div></div>
+            <div class="h2">Tu perfil</div>
+            <div class="group">
+              <div class="row" data-tellfor="hermes-1"><span class="tile"><i data-ic="mega"></i></span><div class="rt"><b>Cuéntalo</b><span>Borrador listo: «Hermes 1.0: tres cambios que importan si automatizas con agentes»</span></div><i data-ic="chevR" class="chevw"></i></div>
+              <div class="row"><span class="tile"><i data-ic="layers"></i></span><div class="rt"><b>Tu stack</b><span>Hermes 0.23.1 (1.0 disponible) · Claude Code · Claude Design</span></div><i data-ic="chevR" class="chevw"></i></div>
+              <div class="row"><span class="tile"><i data-ic="bookmark"></i></span><div class="rt"><b>Guardado</b><span>design-review, Qwen4‑35B‑A3B y FLUX 3.1</span></div><i data-ic="chevR" class="chevw"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 · PREGUNTAR -->
+        <section class="scr" id="s-preguntar" data-tab="preguntar"><div class="fadeb"></div>
+          <div class="navbar">Preguntar</div>
+          <div class="scroll">
+            <div class="top"><span class="eyebrow">Sobre todo lo que Vigía ha visto</span><span></span></div>
+            <h1 class="lt">Preguntar</h1>
+            <p class="sub">Responde solo con fichas comprobadas y enlaza su fuente.</p>
+            <div class="chat" id="chat"></div>
+            <div class="h2 sm">Prueba también</div>
+            <div class="sugs" id="sugs"></div>
+          </div>
+          <div class="searchbar"><button class="mt glass" data-go="hoy" aria-label="Volver a Hoy"><i data-ic="hoy"></i></button><div class="field glass"><i data-ic="search"></i><span>Pregunta lo que quieras</span><i data-ic="mic"></i></div></div>
+        </section>
+
+        <!-- 8 · AVISOS (hoja) -->
+        <section class="scr" id="s-avisos" style="background:transparent">
+          <div class="dimmer on" data-go="hoy" style="z-index:1"></div>
+          <div class="sheet on" style="top:calc(var(--st) + 4px);max-height:none;border-radius:38px 38px 0 0;padding-bottom:30px;z-index:2">
+            <div class="grab"></div>
+            <div class="shh"><span style="min-width:72px"></span><b>Avisos</b><button class="link strong" data-go="hoy">OK</button></div>
+            <div class="shl">Así te llegará</div>
+            <div class="preview"><div class="ntc" style="--nt:var(--surface);--ntInk:var(--label);--ntInk2:var(--label2);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none"><span class="ap" data-icon="vigia38"></span><div class="bd"><div class="lv"><i data-ic="clock"></i>Imprescindible</div><div class="hd"><b>Hermes 1.0 «Olympus» ya está aquí</b><time>ahora</time></div><p>Tienes la 0.23.1. Trae una Bandeja para tus rutinas y /mcp para tus conectores.</p></div></div></div>
+            <div class="shl">Imprescindible</div>
+            <div class="group" style="margin-top:0">
+              <div class="srow"><div class="lbl">Saltarse la Concentración<small>Solo con encaje 90+ o con plazo</small></div><span class="sw on"></span></div>
+              <div class="srow"><span>Máximo al día</span><div class="stepper"><button>−</button><span>1</span><button>+</button></div></div>
+            </div>
+            <div class="shl">Para ti</div>
+            <div class="group" style="margin-top:0">
+              <div class="srow"><span>Encaje mínimo</span><div style="display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end"><div class="slider"><i class="tr"></i><i class="fl" style="width:75%"></i><i class="kn" style="left:75%"></i></div><b style="font:600 16px/1 var(--sfr);min-width:22px;text-align:right">75</b></div></div>
+              <div class="srow"><span>Máximo al día</span><div class="stepper"><button>−</button><span>3</span><button>+</button></div></div>
+              <div class="srow"><span>Agrupar por tema</span><span class="sw on"></span></div>
+            </div>
+            <div class="shl">Resumen y silencio</div>
+            <div class="group" style="margin-top:0">
+              <div class="srow"><span>Resumen de mañana y tarde</span><span class="val">9:00 · 19:00</span></div>
+              <div class="srow"><div class="lbl">Semanal con audio<small>Tu semana en IA en 5 minutos</small></div><span class="val">Dom 18:00</span></div>
+              <div class="srow"><span>Silencio</span><span class="val">22:00 – 8:00</span></div>
+            </div>
+            <div class="shl">Qué me interesa</div>
+            <div class="group" style="margin-top:0">
+              <div class="srow"><span>Plugins de Hermes</span><span class="sw on"></span></div>
+              <div class="srow"><span>Conectores y funciones de Claude</span><span class="sw on"></span></div>
+              <div class="srow"><span>Modelos nuevos</span><span class="sw on"></span></div>
+              <div class="srow"><span>Herramientas gratis</span><span class="sw on"></span></div>
+              <div class="srow"><span>Investigación</span><span class="sw on"></span></div>
+              <div class="srow"><span>Negocio e inversiones</span><span class="sw"></span></div>
+            </div>
+            <p class="foot">Si ignoras tres avisos seguidos de un tema, Vigía te propone pasarlo al resumen.</p>
+            <div class="only-app">
+              <div class="shl">Prototipo</div>
+              <div class="group" style="margin-top:0">
+                <div class="srow tap" data-go="lock"><span>Pantalla de bloqueo</span><i data-ic="chevR" class="chevw"></i></div>
+                <div class="srow tap" data-go="widgets"><span>Widgets y Live Activity</span><i data-ic="chevR" class="chevw"></i></div>
+                <div class="srow"><span>Tema claro</span><span class="sw" id="swTheme"></span></div>
+                <div class="srow"><span>Liquid Glass tintado</span><span class="sw" id="swGlass"></span></div>
+              </div>
+              <p class="foot">Solo en el prototipo. En la app real, el tema sigue al iPhone y el cristal, al regulador de Liquid Glass de iOS 27.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9 · WIDGETS Y LIVE ACTIVITY -->
+        <section class="scr" id="s-widgets">
+          <div class="wallp" style="filter:saturate(1.1)"></div>
+          <div class="la tap" data-open="design-review">
+            <div class="r1"><span data-icon="vigia34"></span><div><b>Hermes prueba design-review</b><span>Perfil de pruebas · maqueta «Webs para clientes»</span></div><span class="st">2/4</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="wg tap" data-go="hoy" style="top:148px;left:19px;width:364px;height:170px">
+            <div class="wh"><span data-icon="vigia16"></span>Hoy para ti<small>13:41</small></div>
+            <div id="wgrows"></div>
+          </div>
+          <div class="wg small tap" data-open="hermes-1" style="top:342px;left:19px;width:170px;height:170px">
+            <div class="wh"><span data-icon="vigia16"></span>Imprescindible</div>
+            <div style="margin-top:12px"><span class="ring-slot" data-v="97" data-s="40"></span></div>
+            <h5>Hermes 1.0</h5><p>Tienes la 0.23.1</p>
+          </div>
+          <div class="wg small tap" data-open="claude-design-cierre" style="top:342px;left:213px;width:170px;height:170px">
+            <div class="wh" style="color:var(--alert)"><i data-ic="clock" style="width:15px;height:15px;display:inline-flex"></i>Plazo</div>
+            <div class="big">6 días</div>
+            <h5 style="margin-top:8px;font-size:15px;line-height:19px">Claude Design cierra su web</h5>
+          </div>
+          <div class="apps" style="top:540px">
+            <div class="app tap" data-go="hoy"><span class="ai vg" style="background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none" data-icon="vigia64"></span>Vigía</div>
+            <div class="app"><span class="ai"><span class="cal"><small>MAR</small><b>8</b></span></span>Calendario</div>
+            <div class="app"><span class="ai"><i data-ic="note"></i></span>Notas</div>
+            <div class="app"><span class="ai"><i data-ic="mail"></i></span>Correo</div>
+          </div>
+          <div class="dock"><span class="ai"><i data-ic="phonecall"></i></span><span class="ai"><i data-ic="compass"></i></span><span class="ai"><i data-ic="bubble"></i></span><span class="ai"><i data-ic="camera"></i></span></div>
+        </section>
+
+        <!-- barra de pestañas -->
+        <nav class="tabbar" id="tabbar">
+          <div class="tabs glass">
+            <button class="tab" data-go="hoy"><i data-ic="hoy"></i>Hoy</button>
+            <button class="tab" data-go="radar"><i data-ic="radar"></i>Radar</button>
+            <button class="tab" data-go="noticias"><i data-ic="news"></i>Noticias</button>
+            <button class="tab" data-go="proyectos"><i data-ic="folder"></i>Proyectos</button>
+          </div>
+          <button class="sbtn glass" data-go="preguntar" aria-label="Preguntar"><i data-ic="search"></i></button>
+        </nav>
+
+        <!-- hojas modales -->
+        <div class="dimmer" id="dimmer"></div>
+        <div class="sheet" id="sheet-send">
+          <div class="grab"></div>
+          <div class="shh"><button class="link" data-close>Cancelar</button><b>Enviar a tu Hermes</b><button class="link strong" id="dosend">Enviar</button></div>
+          <div class="shl">Encargo</div>
+          <div class="shtext" id="sendtext" contenteditable="true" spellcheck="false"></div>
+          <div class="group">
+            <div class="srow"><span>Proyecto</span><span class="val" id="sendproj">Webs para clientes ›</span></div>
+            <div class="srow"><span>Cuándo</span><div class="seg mini" id="whenseg"><button class="on">Ahora</button><button>Esta noche</button></div></div>
+            <div class="srow"><div class="lbl">Perfil de pruebas<small>No toca tu Hermes principal</small></div><span class="sw on"></span></div>
+          </div>
+          <p class="foot">Verás el progreso en la Isla dinámica. Nada se instala en tu perfil principal sin tu OK.</p>
+        </div>
+        <div class="sheet" id="sheet-tell">
+          <div class="grab"></div>
+          <div class="shh"><button class="link" data-close>Cancelar</button><b>Cuéntalo</b><button class="link strong" data-close id="copytell">Copiar</button></div>
+          <div class="seg" id="tellseg" style="margin-top:0"><button class="on" data-v="li">Post de LinkedIn</button><button data-v="cli">Para un cliente</button></div>
+          <div class="shtext" id="telltext" contenteditable="true" spellcheck="false"></div>
+          <p class="foot">Escrito con tu tono a partir de tus últimos posts. Solo dirá «lo he probado» cuando lo marques como probado.</p>
+        </div>
+
+        <div class="homeind"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="peb">Propuesta de diseño · iPhone · iOS 27</div>
+    <div class="pbrand"><span data-icon="vigia40"></span><div><b>Vigía</b><span>Lo nuevo en IA que te sirve, cuando te sirve.</span></div></div>
+    <ol class="pnav" id="pnav"></ol>
+    <div class="pnotes" id="pnotes"></div>
+    <div class="pctl"><span>Tema</span><div class="pseg" data-ctl="theme"><button data-v="dark">Oscuro</button><button data-v="light">Claro</button></div></div>
+    <div class="pctl"><span>Liquid Glass</span><div class="pseg" data-ctl="glass"><button data-v="clear">Transparente</button><button data-v="tinted">Tintado</button></div></div>
+    <p class="pfoot">Contenido real del 8 dic 2026: catálogo de plugins de Hermes (2.971 entradas), notas de Hermes 1.0, changelog de Claude, Black Forest Labs y Hugging Face. Las puntuaciones de encaje son de ejemplo. Usa ← → para cambiar de pantalla.</p>
+  </aside>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- iconos ---------- */
+var IC={
+ puzzle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3.2a2.3 2.3 0 0 1 4.6 0c0 .5-.2 1-.5 1.3h3.4a1.5 1.5 0 0 1 1.5 1.5v3.4c.3-.3.8-.5 1.3-.5a2.3 2.3 0 0 1 0 4.6c-.5 0-1-.2-1.3-.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5h5.5c-.3-.3-.5-.8-.5-1.3Z"/></svg>',
+ plug:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8" y="2.5" width="2.4" height="6" rx="1.2"/><rect x="13.6" y="2.5" width="2.4" height="6" rx="1.2"/><path d="M5.5 8h13v3a6.5 6.5 0 0 1-5.4 6.4V21a1.1 1.1 0 0 1-2.2 0v-3.6A6.5 6.5 0 0 1 5.5 11Z"/></svg>',
+ sparkle:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2.5c.4 3.9 2.1 6 6 6.5-3.9.5-5.6 2.6-6 6.5-.4-3.9-2.1-6-6-6.5 3.9-.5 5.6-2.6 6-6.5Z"/><path d="M18 13.5c.25 2.2 1.2 3.3 3.5 3.6-2.3.3-3.25 1.4-3.5 3.6-.25-2.2-1.2-3.3-3.5-3.6 2.3-.3 3.25-1.4 3.5-3.6Z"/></svg>',
+ cube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6 20.4 7 12 11.4 3.6 7Z"/><path opacity=".72" d="M3.2 8.4 11.2 12.7v8.9L3.2 17.2Z"/><path opacity=".45" d="M20.8 8.4 12.8 12.7v8.9l8-4.4Z"/></svg>',
+ photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8" fill="currentColor" stroke="none"/><path d="M4 17.5 9 13l3.5 3 3-2.5 4.5 3.8"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.5V12l3 2"/></svg>',
+ hoy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><path d="M12 11.5V9.3M7.4 13.4 5.9 11.9M16.6 13.4l1.5-1.5M5 21h14"/></svg>',
+ radar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>',
+ news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Z"/><path d="M17 9h2.5a.5.5 0 0 1 .5.5V18a2 2 0 0 1-2 2"/><path d="M7.5 8h6M7.5 12h6M7.5 16h3.5"/></svg>',
+ folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2 2.2h7.4A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+ chevR:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>',
+ chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 4h11a1 1 0 0 1 1 1v15.5l-6.5-4.2-6.5 4.2V5a1 1 0 0 1 1-1Z"/></svg>',
+ bookmarkF:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 4h11a1 1 0 0 1 1 1v15.5l-6.5-4.2-6.5 4.2V5a1 1 0 0 1 1-1Z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 11.3 19.7 4.2c.8-.4 1.6.4 1.2 1.2l-7 16.2c-.4.9-1.7.8-1.9-.2l-1.4-6a1 1 0 0 0-.7-.7l-6-1.4c-1-.2-1.1-1.6-.4-2Z"/></svg>',
+ mega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4.5v-15L7 9H5a1 1 0 0 0-1 1Z"/><path d="M18.5 9a4 4 0 0 1 0 6"/><path d="M7.5 15l1.2 4.5"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10.2-6.4a1 1 0 0 0 0-1.7L9.5 4.7A1 1 0 0 0 8 5.6Z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18.5 7H20M4 17h1.5M10 17h10"/><circle cx="16.2" cy="7" r="2.2"/><circle cx="7.8" cy="17" r="2.2"/></svg>',
+ warn:'<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M10.3 3.9a2 2 0 0 1 3.4 0l8 13.6A2 2 0 0 1 20 20.5H4a2 2 0 0 1-1.7-3Zm.7 5.1h2l-.3 5.5h-1.4ZM12 16a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 12 16Z"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3.5 9 4.8-9 4.8-9-4.8Z"/><path d="m3 12.3 9 4.8 9-4.8"/><path d="m3 16.3 9 4.8 9-4.8"/></svg>',
+ flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5M10.5 3.5v5.2L5.2 18a1.8 1.8 0 0 0 1.6 2.7h10.4a1.8 1.8 0 0 0 1.6-2.7l-5.3-9.3V3.5"/><path d="M7.6 14.5h8.8"/></svg>',
+ torch:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h8v3.5l-2 3.5v10.5a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5V10L8 6.5Z"/></svg>',
+ camera:'<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 4.5h6l1.5 2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2h2.5Zm3 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></svg>',
+ compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z" fill="currentColor"/></svg>',
+ phonecall:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.4 3.6 9.2 3c.7-.2 1.4.1 1.7.8l1.2 2.9c.3.6.1 1.3-.4 1.7l-1.5 1.2a11 11 0 0 0 4.2 4.2l1.2-1.5c.4-.5 1.1-.7 1.7-.4l2.9 1.2c.7.3 1 1 .8 1.7l-.6 1.8c-.4 1.3-1.7 2.1-3 1.9C10.3 17.6 6.4 13.7 5.5 6.6c-.2-1.3.6-2.6 1.9-3Z"/></svg>',
+ bubble:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5.5 19.5l1.1-3.3C4.7 14.9 3.5 13 3.5 11c0-3.9 3.8-7 8.5-7Z"/></svg>'
+};
+IC.signal='<svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg>';
+IC.wifi='<svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.3c2.4 0 4.6.9 6.3 2.4l1.2-1.3A10.8 10.8 0 0 0 8.5.5 10.8 10.8 0 0 0 1 3.4l1.2 1.3a9 9 0 0 1 6.3-2.4Z"/><path d="M8.5 5.8c1.5 0 2.8.5 3.9 1.4l1.2-1.3a7.7 7.7 0 0 0-10.2 0l1.2 1.3c1.1-.9 2.4-1.4 3.9-1.4Z"/><path d="M8.5 9.2c.6 0 1.2.2 1.6.6L8.5 11.5 6.9 9.8c.4-.4 1-.6 1.6-.6Z"/></svg>';
+IC.battery='<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17.5" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>';
+
+function vigia(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 64 64" aria-hidden="true" style="display:block;flex:none"><rect width="64" height="64" rx="15" fill="url(#vgbg)"/><circle cx="32" cy="41" r="25" fill="url(#vgglow)"/><path d="M15.5 31.5a19 19 0 0 1 33 0" stroke="#FFB340" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".5"/><path d="M22 35.5a11.5 11.5 0 0 1 20 0" stroke="#FFB340" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".88"/><circle cx="32" cy="41" r="5.2" fill="#FFC970"/><rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="rgba(255,255,255,.14)"/></svg>';}
+
+function ring(v,s){
+  s=s||44; var sw=s<34?3:(s<52?4:5.5), r=(s-sw)/2, c=2*Math.PI*r, off=c*(1-v/100), fs=Math.round(s*0.33);
+  return '<span class="ring" style="width:'+s+'px;height:'+s+'px" role="img" aria-label="Encaje '+v+' de 100"><svg viewBox="0 0 '+s+' '+s+'"><circle class="trk" cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke-width="'+sw+'"/><circle class="val" cx="'+s/2+'" cy="'+s/2+'" r="'+r+'" fill="none" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+off.toFixed(2)+'" transform="rotate(-90 '+s/2+' '+s/2+')"/></svg><b style="font-size:'+fs+'px">'+v+'</b></span>';
+}
+var GLYPH={plugin:'puzzle',conector:'plug',funcion:'sparkle',modelo:'cube',imagen:'photo',aviso:'clock'};
+
+/* ---------- contenido (real, comprobado el 8 dic 2026) ---------- */
+var I={
+ 'hermes-1':{tipo:'funcion',kind:'Novedad de Hermes',titulo:'Hermes 1.0 «Olympus»',linea:'Nuevo Desktop, MCP en una pantalla y subagentes que retoman tras una caída',meta:'Oficial · Automatizaciones · Gratis',encaje:97,proy:['Automatizaciones','Apps con chat'],gratis:true,conf:'Oficial',by:'Nous Research · v1.0.0 · hoy 13:23',
+  que:'La versión 1.0 de Hermes Agent. Rediseña el Desktop y la Webapp, gestiona todos los conectores MCP desde una pantalla, deja los resultados de las rutinas en una Bandeja y permite que los subagentes sigan donde lo dejaron tras un reinicio o una caída. El catálogo pasa de 2.900 plugins.',
+  porque:['Tus automatizaciones viven en rutinas: sus resultados llegan a una Bandeja con avisos de no leídos.','Usas varios conectores: con /mcp enciendes y apagas herramientas sueltas en vivo.','La caché de prompt se gestiona sola: los chats largos gastan menos.'],
+  datos:[['Tu versión','0.23.1 → 1.0.0'],['Precio','Gratis, código abierto','ok'],['macOS','Compatible','ok']],
+  cmdT:'Actualizar',cmd:'hermes update',fuente:'github.com/NousResearch/hermes-agent · release v1.0.0',
+  encargo:'Haz una copia de seguridad, lee las notas de Hermes 1.0 y dime qué cambia en mis rutinas antes de actualizar.',
+  li:'Hoy ha salido Hermes 1.0. Lo que más me importa como alguien que automatiza con agentes: las rutinas dejan sus resultados en una bandeja, los subagentes siguen donde lo dejaron si algo se cae y los conectores MCP se gestionan desde una sola pantalla. Esta semana lo pruebo en mis proyectos y os cuento.',
+  cli:'La herramienta con la que monto tus automatizaciones acaba de sacar su versión 1.0: es más estable, retoma el trabajo si algo se cae y gestiona mejor las conexiones con otros servicios.'},
+ 'design-review':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'design-review',linea:'Maquetas clicables revisadas antes de programar',wl:'Maquetas clicables antes de programar',meta:'Comunidad · Webs · Gratis',encaje:94,proy:['Webs para clientes','Apps con chat'],gratis:true,conf:'Comunidad',by:'Comunidad · v0.1.0 · MigueMercedes',
+  que:'Abre tus maquetas HTML en un visor local tipo Figma: todas las pantallas en un lienzo con flechas de flujo, vista móvil y escritorio, comentarios con chincheta y un panel de decisiones que se guarda en Markdown. Añade /design y una página Design en la Webapp.',
+  porque:['Diseñas webs con Hermes: el cliente ve el flujo completo antes de que escribas código.','Las decisiones quedan escritas en Markdown: menos idas y venidas con el cliente.','Deja comentarios en las tarjetas de tu kanban de Hermes.'],
+  datos:[['Precio','Gratis, sin cuentas nuevas','ok'],['Tu Hermes','0.23.1 (pide 0.23.0)','ok'],['macOS','Compatible','ok'],['Necesita','Chrome para capturas y PDF']],
+  cmd:'hermes plugins install design-review',fuente:'Catálogo de plugins de Hermes · github.com/MigueMercedes/hermes-design-review',
+  encargo:'Instala design-review en un perfil de pruebas, abre la maqueta de «Webs para clientes» en el visor y dime si merece la pena para enseñar propuestas.',
+  li:'Antes de programar una web, ahora le enseño al cliente todas las pantallas en un lienzo, con el flujo dibujado y sus comentarios encima. Las decisiones quedan escritas y el desarrollo empieza sin sorpresas. Lo hago con design-review, un plugin nuevo para Hermes.',
+  cli:'Antes de programar te enseño todas las pantallas en un lienzo, con el recorrido dibujado. Puedes dejar comentarios encima y las decisiones quedan apuntadas, así no hay sorpresas cuando empiece a programar.'},
+ 'hype':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'hype',linea:'Convierte lo que construyes en un tráiler de 30 a 90 s',meta:'Comunidad · Vídeo · Usa tu modelo',wl:'Tu trabajo, en un tráiler de 30–90 s',encaje:91,proy:['Edición de vídeo','Tu perfil'],gratis:true,conf:'Comunidad',by:'Comunidad · v1.0.1 · asdugit',
+  que:'Con /hype lee la sesión y monta un tráiler de lanzamiento de lo que has construido, con los cambios, la salida del terminal y las pruebas reales como prueba. Siete estilos, en 16:9 y 9:16, de 30 a 90 segundos.',
+  porque:['Enseñar lo que construyes es la forma más rápida de demostrar nivel en LinkedIn.','Sale en 9:16 para reels y en 16:9 para la web del proyecto.','Con plantillas gasta pocas llamadas; el modo «Director» cuesta unos dólares por vídeo.'],
+  datos:[['Precio','Gratis; gasta tokens de tu modelo'],['Tu Hermes','0.23.1 (pide 0.22.5)','ok'],['Necesita','Chromium y ffmpeg'],['Ojo','Las capturas salen tal cual: revisa el guion']],
+  cmd:'hermes plugins install hype',fuente:'Catálogo de plugins de Hermes · github.com/asdugit/hermes-hype',
+  encargo:'Instala hype en un perfil de pruebas y prepara un tráiler de 30 s, en 9:16, del último proyecto que cerramos. No lo publiques.',
+  li:'Un plugin nuevo para Hermes convierte una sesión de trabajo en un tráiler de 30 a 90 segundos, con los cambios reales y las pruebas que pasaron. Me parece la forma más honesta de enseñar lo que construyes. Lo pruebo esta semana.',
+  cli:'Al terminar tu proyecto te puedo entregar un vídeo corto que enseña lo que se ha construido, listo para redes.'},
+ 'klieg':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'klieg',linea:'Motion design renderizado a MP4 en local, sin claves de API',meta:'Comunidad · Vídeo · Gratis',encaje:88,proy:['Edición de vídeo','Webs para clientes'],gratis:true,conf:'Comunidad',by:'Comunidad · v0.3.1 · LangerSword',
+  que:'Tu Hermes diseña escenas animadas (tipografía en movimiento, transiciones, rótulos, cortinillas de logo, explicativos) y las renderiza a MP4 o GIF en tu ordenador, sin claves de API. También controla Blender y otras herramientas 3D.',
+  porque:['Rótulos y cortinillas para tus vídeos sin abrir After Effects.','Render fotograma a fotograma: el movimiento sale suave y comprobado.','Las escenas pueden ser HTML + GSAP, el mismo lenguaje de tus webs.'],
+  datos:[['Precio','Gratis, sin claves de API','ok'],['Tu Hermes','0.23.1 (pide 0.22.0)','ok'],['macOS','Compatible','ok']],
+  cmd:'hermes plugins install klieg',fuente:'Catálogo de plugins de Hermes · github.com/LangerSword/hermes-klieg',
+  encargo:'Instala klieg y crea una cortinilla de 3 s con mi logo para los vídeos de «Edición de vídeo».'},
+ 'kanvas-studio':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'kanvas-studio',linea:'Motor de diseño local: kits de marca, maquetas y control visual',meta:'Comunidad · Webs · Gratis',warnRow:'Pide Hermes 0.23.3',encaje:86,proy:['Webs para clientes'],gratis:true,incompat:true,conf:'Comunidad',by:'Comunidad · v0.5.0 · ranggaoscar',
+  warn:'Pide Hermes 0.23.3 o superior. Tienes la 0.23.1.',
+  que:'Motor de diseño visual de código abierto (MIT) que tu agente maneja por MCP: kits de marca, cuadrículas, control de calidad visual con nota de 0 a 100 (contraste WCAG, márgenes, jerarquía), presentaciones editables en PowerPoint y paso de diseño a código.',
+  porque:['Un kit de marca por cliente: cada web mantiene sus colores y tipografías.','Puntúa contraste y jerarquía antes de entregar.','Exporta presentaciones editables para enseñar propuestas.'],
+  datos:[['Precio','Gratis, licencia MIT','ok'],['Tu Hermes','0.23.1 (pide 0.23.3)','ko'],['Necesita','Node.js 18+ y Chrome o Edge'],['Tras instalar','Reinicia Hermes']],
+  cmd:'hermes plugins install kanvas-studio',fuente:'Catálogo de plugins de Hermes · github.com/ranggaoscar/kanvas-studio',
+  encargo:'Dime qué tengo que actualizar para usar kanvas-studio (pide Hermes 0.23.3) y prepáralo para mañana.'},
+ 'arachne-flow':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'arachne-flow',linea:'Lienzo visual para montar flujos con herramientas y MCP',meta:'Comunidad · Automatizaciones · Gratis',encaje:85,proy:['Automatizaciones'],gratis:true,conf:'Comunidad',by:'Comunidad · v1.1.0 · EmotionalThrifty',
+  que:'Un lienzo dentro de Hermes Desktop para conectar herramientas de Hermes, herramientas MCP y llamadas a modelos en flujos con condiciones, bucles y vista previa de imagen, audio y vídeo. Trae doce plantillas y Hermes puede montar el flujo a partir de una descripción.',
+  porque:['Ves tus automatizaciones como un diagrama, no como un prompt largo.','Puedes enseñárselas a un cliente y explicarlas en una llamada.','Bloquea por defecto las herramientas delicadas (terminal, escritura de archivos).'],
+  datos:[['Precio','Gratis','ok'],['Tu Hermes','0.23.1 (pide 0.22)','ok']],
+  cmd:'hermes plugins install arachne-flow',fuente:'Catálogo de plugins de Hermes · github.com/EmotionalThrifty/arachne-flow'},
+ 'shorts-factory':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'shorts-factory',linea:'Vídeo vertical: audio, montaje y subtítulos palabra a palabra',meta:'Comunidad · Vídeo · Gratis',encaje:84,proy:['Edición de vídeo'],gratis:true,conf:'Comunidad',by:'Comunidad · v0.1.1 · skeptical-agency',
+  que:'Herramientas para vídeos 9:16: normaliza el audio a −14 LUFS, une clips e imágenes sin fallos de montaje, crea subtítulos palabra a palabra y comprueba las zonas seguras de la miniatura.',
+  porque:['Subtítulos palabra a palabra sin servicios de pago.','Audio al volumen que piden TikTok, Reels y Shorts.','Hojas de contacto para revisar el montaje antes de publicar.'],
+  datos:[['Precio','Gratis','ok'],['Necesita','ffmpeg']],
+  cmd:'hermes plugins install shorts-factory',fuente:'Catálogo de plugins de Hermes · github.com/skeptical-agency/shorts-factory'},
+ 'cyoa-profile':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'cyoa-profile',linea:'Un profile.md que acompaña a tu CV',meta:'Comunidad · Perfil · Gratis',encaje:80,proy:['Tu perfil'],gratis:true,conf:'Comunidad',by:'Comunidad · v1.0.0 · Ben O’Hanlon',
+  que:'Te ayuda a escribir un profile.md para acompañar tu CV: quien lo recibe lo pega en su propia IA y le pregunta por tu trabajo. Es una skill en Markdown, sin código.',
+  porque:['Una forma distinta de presentarte a clientes y empresas que ya usan IA.','Tus proyectos se exploran con preguntas, no con un PDF.','Si quieres, genera también una web sencilla con tu perfil.'],
+  datos:[['Precio','Gratis','ok'],['Tu Hermes','0.23.1 (pide 0.22.0)','ok']],
+  cmd:'hermes plugins install cyoa-profile',fuente:'Catálogo de plugins de Hermes · github.com/benohanlon/profile-md-template'},
+ 'sous-chef':{tipo:'plugin',kind:'Plugin de Hermes',titulo:'sous-chef',linea:'Edita vídeos cortando sobre la transcripción',meta:'Comunidad · Vídeo · Gratis',warnRow:'Probado sobre todo en Windows',encaje:72,proy:['Edición de vídeo'],gratis:true,conf:'Comunidad',by:'Comunidad · v1.0.0 · tonbistudio',
+  warn:'Probado sobre todo en Windows. Necesita instalar el editor Sous Chef.',
+  que:'Conecta Hermes con Sous Chef, un editor de vídeo local: cortas editando la transcripción, apruebas cortes de muletillas y silencios, y añades voz en off, zooms, rótulos, B‑roll, subtítulos y miniatura. Exporta con ffmpeg.',
+  porque:['Pensado para vídeos grabados de pantalla: tutoriales y demos de tus proyectos.','Aprende de cómo terminas tú los cortes.','Nunca modifica el vídeo original.'],
+  datos:[['Precio','Gratis','ok'],['Necesita','Editor Sous Chef (Node 22+, ffmpeg)'],['macOS','Probado sobre todo en Windows','ko']],
+  cmd:'hermes plugins install sous-chef',fuente:'Catálogo de plugins de Hermes · github.com/tonbistudio/sous-chef'},
+ 'sitepeel':{tipo:'conector',kind:'Conector MCP',titulo:'sitepeel',linea:'El DESIGN.md, colores y tipografías de cualquier web pública',meta:'Conector · Webs · Cuenta gratis con cupo',encaje:83,proy:['Webs para clientes'],gratis:true,conf:'Comunidad',by:'Comunidad · v1.1.0 · Sitepeel',
+  que:'Conector MCP alojado: de cualquier web pública saca su DESIGN.md, colores, tipografías, imágenes y tecnología, y revisa si tiene aspecto genérico de «hecha con IA». Incluye una biblioteca de 409 DESIGN.md de marcas.',
+  porque:['Partes en minutos de la web de referencia que te pasa el cliente.','Detecta el aspecto genérico antes de que lo note el cliente.','Encaja con los DESIGN.md que ya usas en tus webs.'],
+  datos:[['Precio','Cuenta gratis con cupo'],['Privacidad','Las llamadas van a sitepeel.dev'],['Permisos','Solo lectura','ok']],
+  cmd:'hermes plugins install sitepeel',fuente:'Catálogo de plugins de Hermes · github.com/Josephbadigar/sitepeel'},
+ 'transcribe-so':{tipo:'conector',kind:'Conector MCP',titulo:'transcribe-so',linea:'Quién dijo qué, y cuándo, en un vídeo de YouTube',meta:'Conector · Vídeo · Necesita cuenta',encaje:66,proy:['Edición de vídeo'],gratis:false,conf:'Comunidad',by:'Comunidad · transcribe.so',
+  que:'Conector MCP alojado de transcribe.so: busca quién dijo qué y en qué segundo exacto de un vídeo de YouTube. Necesita iniciar sesión con una cuenta de transcribe.so.',
+  porque:['Localiza citas exactas para tus montajes.'],datos:[['Precio','Necesita cuenta de transcribe.so']],cmd:'hermes plugins install transcribe-so',fuente:'Catálogo de plugins de Hermes'},
+ 'upload-post':{tipo:'conector',kind:'Conector MCP',titulo:'upload-post',linea:'Publica y programa en TikTok, Instagram, LinkedIn y más',meta:'Conector · Redes · Necesita cuenta',encaje:64,proy:['Tu perfil','Edición de vídeo'],gratis:false,conf:'Comunidad',by:'Comunidad · Upload-Post',
+  que:'Conector MCP alojado de Upload-Post: publica, programa y analiza posts en TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Threads y otras redes desde el chat.',
+  porque:['Publicar tus vídeos en varias redes desde Hermes.'],datos:[['Precio','Necesita cuenta de Upload-Post']],cmd:'hermes plugins install upload-post',fuente:'Catálogo de plugins de Hermes'},
+ 'claude-mcp-skills':{tipo:'funcion',kind:'Novedad de Claude · beta',titulo:'Los servidores MCP ya traen sus propias skills',corto:'Los MCP traen sus skills',linea:'Un conector puede llegar con su manual de uso incluido',meta:'Claude · Beta · Apps y automatización',encaje:89,proy:['Apps con chat','Automatizaciones'],gratis:true,conf:'Oficial',by:'Anthropic · changelog de Claude',
+  que:'En beta, un servidor MCP puede traer sus propias skills. Para miembros de Team y Enterprise que entran con /login, está apagado hasta que lo active un administrador.',
+  porque:['Si publicas un conector para un cliente, empaquetas también cómo usarlo bien.','Menos instrucciones a mano en cada proyecto.','Es la misma idea de skills con la que ya trabajas en Hermes.'],
+  datos:[['Estado','Beta'],['Precio','Incluido en Claude','ok']],fuente:'claude.com/changelog · «MCP servers now deliver skills»'},
+ 'claude-artifacts-apps':{tipo:'funcion',kind:'Novedad de Claude · beta',titulo:'Instala un artifact de Claude como app de escritorio',corto:'Artifacts como apps',linea:'Con su propio icono y ventana, en Mac o Windows',meta:'Claude · Beta · Mac y Windows',encaje:86,proy:['Apps con chat','Webs para clientes'],gratis:true,conf:'Oficial',by:'Anthropic · changelog de Claude',
+  que:'En beta: un artifact de Claude se instala como app de escritorio en Mac o Windows, con su icono y su ventana.',
+  porque:['Prototipos para clientes que se abren como una app de verdad.','Ideal para demos de herramientas internas.'],datos:[['Estado','Beta'],['Plataformas','Mac y Windows','ok']],fuente:'claude.com/changelog · «Install Claude artifacts as apps»'},
+ 'claude-mcp-bg':{tipo:'funcion',kind:'Novedad de Claude',titulo:'Las herramientas MCP lanzan tareas en segundo plano',corto:'Tareas MCP en segundo plano',linea:'Claude recoge el resultado cuando está listo',meta:'Claude · Conectores · Automatización',encaje:84,proy:['Automatizaciones'],gratis:true,conf:'Oficial',by:'Anthropic · changelog de Claude',
+  que:'Con un conector que admite tareas, una llamada MCP puede iniciar una tarea en segundo plano en los chats nuevos de Claude y en Claude Code en la web. Claude recoge el resultado cuando termina.',
+  porque:['Procesos largos (renders, exportaciones) sin bloquear la conversación.','Un patrón útil para las automatizaciones que montas para clientes.'],datos:[['Dónde','Chats nuevos de Claude y Claude Code en la web']],fuente:'claude.com/changelog · «MCP tools start background tasks»'},
+ 'claude-design-cierre':{tipo:'aviso',kind:'Aviso con plazo',titulo:'La web de Claude Design cierra el 14 dic',corto:'Claude Design cierra su web',linea:'Pasa a vivir dentro de Claude: mueve o descarga tus proyectos',meta:'Claude · Aviso · 14 dic',encaje:90,proy:['Webs para clientes'],conf:'Oficial',by:'Anthropic · changelog de Claude',
+  warn:'Quedan 6 días: después, claude.ai/design deja de estar disponible.',
+  que:'Claude Design ya vive dentro de Claude. La web independiente claude.ai/design cierra el 14 de diciembre: mueve o descarga tus proyectos antes de esa fecha.',
+  porque:['Diseñas webs con Claude Design: no pierdas maquetas de clientes.','Tus enlaces a claude.ai/design dejarán de funcionar.'],datos:[['Fecha límite','14 dic 2026','ko'],['Qué hacer','Mover o descargar proyectos']],fuente:'claude.com/changelog · «Claude Design has moved into Claude»',
+  cta:'Recordármelo el 12 dic'},
+ 'sonnet-46':{tipo:'aviso',kind:'Aviso',titulo:'Sonnet 4.6 sale hoy del selector de modelos',corto:'Sonnet 4.6 sale del selector',linea:'Tus chats pasan a Sonnet 5.5 al continuarlos',meta:'Claude · Aviso · Hoy',encaje:70,proy:['Apps con chat'],conf:'Oficial',by:'Anthropic · changelog de Claude',
+  que:'Desde el 8 de diciembre, Claude Sonnet 4.6 deja el selector en los planes Free, Pro, Max y Ultra, también en Claude Desktop y en el móvil. No se borra nada: al seguir un chat, pasa a Sonnet 5.5 o a tu modelo por defecto.',
+  porque:['Si un proyecto dependía de cómo respondía Sonnet 4.6, revísalo con 5.5.'],datos:[['Desde','8 dic 2026']],fuente:'claude.com/changelog · «Claude Sonnet 4.6 leaves the model selector»',cta:'Entendido'},
+ 'haiku-55':{tipo:'modelo',kind:'Modelo nuevo',titulo:'Claude Haiku 5.5',linea:'El modelo rápido de Claude: 1M de contexto y 128k de salida',meta:'Anthropic · 1 dic · API de pago',encaje:82,proy:['Apps con chat'],conf:'Oficial',by:'Anthropic · 1 dic 2026',
+  que:'El modelo de Anthropic para trabajo de alto volumen y baja latencia: ventana de 1M de tokens, hasta 128k de salida y pensamiento adaptativo con parámetro de esfuerzo. Está en la API, Amazon Bedrock, Google Cloud y Microsoft Foundry.',
+  porque:['El chat de tus apps responde rápido aunque cargue mucho contexto.','Contexto largo para trabajar con todos los documentos de un cliente.'],datos:[['Precio','API de pago'],['Contexto','1M tokens · 128k de salida']],fuente:'Notas de versión de Claude Platform · 1 dic 2026'},
+ 'fable-52':{tipo:'modelo',kind:'Modelo nuevo',titulo:'Claude Fable 5.2',linea:'Para razonamiento exigente y agentes de larga duración',meta:'Anthropic · 1 dic · 8 $ / 40 $ por M tokens',encaje:61,proy:['Automatizaciones'],conf:'Oficial',by:'Anthropic · 1 dic 2026',
+  que:'Modelo de Anthropic pensado para razonamiento exigente y trabajo agéntico de larga duración. Cuesta 8 $ por millón de tokens de entrada y 40 $ de salida.',
+  porque:['Solo compensa en tareas largas y difíciles: para el día a día te basta con lo que usas.'],datos:[['Precio','8 $ / 40 $ por millón de tokens']],fuente:'Notas de versión de Claude Platform · 1 dic 2026'},
+ 'qwen4':{tipo:'modelo',kind:'Modelo abierto',titulo:'Qwen4‑35B‑A3B',linea:'Modelo abierto y multimodal con 1M de contexto',wl:'Abierto, multimodal, 1M de contexto',meta:'Alibaba · 4 dic · Gratis · Apache‑2.0',encaje:87,proy:['Apps con chat','Edición de vídeo'],gratis:true,conf:'Oficial',by:'Alibaba Qwen · 4 dic 2026',
+  que:'Modelo abierto de Alibaba con licencia Apache‑2.0: entiende texto, imagen y vídeo, tiene 1M de tokens de contexto y activa unos 3,8B de parámetros por token. Hay versiones GGUF y MLX para ejecutarlo en local.',
+  porque:['Chat privado para documentos sensibles: nada sale de tu máquina.','Apache‑2.0: puedes usarlo en proyectos de clientes.','Lee vídeo e imagen: útil para revisar material de tus montajes.'],
+  datos:[['Precio','Gratis, pesos abiertos','ok'],['Licencia','Apache‑2.0, uso comercial','ok'],['Formatos','GGUF, MLX, BF16, FP8'],['Ojo','Pide un Mac con bastante memoria']],
+  cmdT:'Descargar',cmd:'huggingface.co/Qwen/Qwen4-35B-A3B',fuente:'huggingface.co/Qwen/Qwen4-35B-A3B · blog de Hugging Face',
+  encargo:'Comprueba si mi Mac puede mover Qwen4‑35B‑A3B en local (MLX) y prepara una prueba con el chat del despacho.',
+  li:'Alibaba ha publicado Qwen4‑35B‑A3B con licencia Apache‑2.0: abierto, multimodal y con un millón de tokens de contexto. Para proyectos con documentos sensibles, poder montar el chat en local cambia la conversación con el cliente.',
+  cli:'Hay un modelo nuevo y gratuito que puede funcionar en un ordenador propio: tus documentos no saldrían de la oficina.'},
+ 'flux31':{tipo:'imagen',kind:'Modelo de imagen',titulo:'FLUX 3.1 Image',linea:'Imágenes generadas y editadas en unos 3 segundos',meta:'Black Forest Labs · 3 dic · desde 0,015 $',encaje:84,proy:['Webs para clientes','Edición de vídeo'],conf:'Oficial',by:'Black Forest Labs · 3 dic 2026',
+  que:'Modelo de imagen de Black Forest Labs: genera y edita en unos 3 segundos a 1 MP y llega a 4K. Edita por máscaras sin tocar el resto, cambia o traduce el texto de una imagen manteniendo la tipografía y mantiene coherentes productos y personas con varias referencias.',
+  porque:['Imágenes para las webs de tus clientes con su producto real, coherentes entre sí.','Cambia los textos de carteles y banners sin rehacer la imagen.','Storyboards rápidos para tus vídeos.'],
+  datos:[['Precio','0,015 $ (rápido) o 0,030 $ (calidad) por imagen de 1 MP'],['Oferta','−50 % del 3 al 17 dic','ok'],['Dónde','Image Studio y API de BFL']],
+  fuente:'bfl.ai/blog/flux-3-1 · notas de versión de BFL',
+  encargo:'Calcula cuánto costarían 20 imágenes con FLUX 3.1 para la web de un cliente y espera mi OK antes de generar nada.',
+  li:'FLUX 3.1 genera y edita imágenes en unos 3 segundos y puede cambiar el texto de un cartel manteniendo la tipografía. Para webs de clientes con su producto real, acorta mucho el camino de la idea a la maqueta.',
+  cli:'Puedo generar imágenes con tu producto real en segundos y cambiar los textos de banners sin rehacerlos.'}
+};
+
+var PROJ=[
+ {n:'Webs para clientes',stack:['Hermes','Claude Design','Netlify'],ids:['design-review','kanvas-studio','flux31','sitepeel']},
+ {n:'Edición de vídeo',stack:['ffmpeg','HyperFrames'],ids:['hype','klieg','shorts-factory','sous-chef']},
+ {n:'App con chat para un despacho',key:'Apps con chat',stack:['Supabase','Claude API'],ids:['claude-mcp-skills','qwen4','haiku-55']},
+ {n:'Automatizaciones',stack:['Rutinas de Hermes','Webhooks'],ids:['hermes-1','arachne-flow','claude-mcp-bg']}
+];
+var HOYCHIPS=[['Todo',null],['Webs','Webs para clientes'],['Vídeo','Edición de vídeo'],['Apps y chat','Apps con chat'],['Automatización','Automatizaciones']];
+var HOYPOOL=['design-review','hype','qwen4','klieg','kanvas-studio','flux31','arachne-flow','claude-mcp-skills','claude-artifacts-apps','sitepeel','claude-mcp-bg','shorts-factory'];
+var RADAR={plugins:['design-review','hype','klieg','kanvas-studio','arachne-flow','shorts-factory','cyoa-profile','sous-chef'],conectores:['sitepeel','transcribe-so','upload-post'],funciones:['hermes-1','claude-mcp-skills','claude-artifacts-apps','claude-mcp-bg']};
+var QA=[
+ {k:'subs',q:'¿Hay algo nuevo para subtitular vídeos gratis?',a:'Dos plugins nuevos de Hermes, sin cuentas de pago:',ids:['shorts-factory','sous-chef'],src:'Fuente: catálogo de plugins de Hermes, 8 dic.'},
+ {k:'rut',q:'¿Qué cambia Hermes 1.0 en mis rutinas?',a:'Los resultados de las rutinas que programas desde el Desktop o la Webapp llegan a una Bandeja nueva, con no leídos, y puedes responder para seguir la conversación.',ids:['hermes-1'],src:'Fuente: notas de Hermes v1.0.0, 8 dic.'},
+ {k:'priv',q:'Un modelo abierto para un chat privado',a:'Qwen4‑35B‑A3B: Apache‑2.0, multimodal y con 1M de contexto. Hay versiones GGUF y MLX para correrlo en local.',ids:['qwen4'],src:'Fuente: Hugging Face, 4 dic.'},
+ {k:'free',q:'Lo gratis de esta semana',a:'Cuatro cosas gratis que encajan con tus proyectos:',ids:['design-review','klieg','kanvas-studio','qwen4'],src:'Fuente: catálogo de Hermes y Hugging Face.'}
+];
+var NOTES={
+ lock:['Pantalla de bloqueo','Tres niveles de aviso. <b>Imprescindible</b>: Time Sensitive, uno al día como mucho, solo con encaje 90+ o con plazo. <b>Para ti</b>: agrupados por tema, tres al día como mucho. <b>Resumen</b>: entra en el Resumen programado de iOS a las 9:00 y a las 19:00.','Cada aviso dice qué es, para qué proyecto y por qué ahora. Al mantenerlo pulsado: Guardar, Enviar a Hermes o «No me interesa», que entrena el filtro.'],
+ hoy:['Hoy','Un resumen que se acaba. Primero lo imprescindible, luego lo que tiene fecha y después lo que encaja con tus proyectos. Al final, «Estás al día»: sin scroll infinito.','El <b>encaje</b> (0–100) mide cuánto sirve cada novedad para tus proyectos, tu stack y tu versión de Hermes. «Escuchar» lee el resumen en 3 minutos.'],
+ radar:['Radar','Plugins, conectores y funciones nuevas de Hermes y Claude. Desde el 19 nov han entrado <b>524 plugins</b> al catálogo de Hermes: Vigía los revisa y enseña los que encajan.','Cada fila marca la confianza (Oficial, Verificado, Comunidad) y si funciona con tu versión de Hermes. Prueba el filtro «Oficiales»: muestra el estado vacío.'],
+ detalle:['Ficha','Cada ficha responde a cuatro preguntas: <b>qué es</b>, <b>por qué a ti</b>, <b>cuánto cuesta</b> y <b>qué hago ahora</b>.','«Enviar a Hermes» manda el encargo a tu agente («pruébalo en un perfil de pruebas») y su progreso aparece en la Isla dinámica. «Cuéntalo» prepara un post o una explicación para un cliente.'],
+ noticias:['Noticias','Modelos nuevos, herramientas gratis e investigación, siempre con fuente original y fecha.','«Gratis» significa gratis de verdad: licencia, límites y si se puede usar con clientes. Si no hay nada que encaje, lo dice: prueba «Ciencia».'],
+ proyectos:['Proyectos','Los proyectos del cliente son el filtro: webs, vídeo, apps con chat y automatizaciones. Se describen con palabras o enlazando la carpeta de Hermes.','«Tu perfil» convierte lo que pruebas en contenido para LinkedIn y lleva al día su stack.'],
+ preguntar:['Preguntar','Pregunta en lenguaje natural sobre todo lo que Vigía ha visto. Responde solo con fichas comprobadas y enlaza la fuente.','Búsqueda al estilo de iOS 26–27: el campo abajo, al alcance del pulgar, y la barra de pestañas recogida.'],
+ avisos:['Avisos','El cliente decide cuánto ruido quiere: umbral de encaje, máximos diarios, horario de silencio y temas.','Por defecto, pocos avisos y buenos. Si ignora tres seguidos de un tema, Vigía le propone pasarlo al resumen.'],
+ widgets:['Widgets y Live Activity','Widget «Hoy para ti», plazos en la pantalla de inicio y una Live Activity mientras Hermes prueba algo que le mandaste desde la app.','Todo respeta el regulador de Liquid Glass de iOS 27: cambia abajo a «Tintado».']
+};
+var ORDER=['lock','hoy','radar','detalle','noticias','proyectos','preguntar','avisos','widgets'];
+var LABEL={lock:'Pantalla de bloqueo',hoy:'Hoy',radar:'Radar',detalle:'Ficha de un plugin',noticias:'Noticias',proyectos:'Proyectos',preguntar:'Preguntar',avisos:'Ajustes de avisos',widgets:'Widgets y Live Activity'};
+
+/* ---------- utilidades ---------- */
+function icons(root){
+  $$('[data-ic]',root).forEach(function(el){var k=el.getAttribute('data-ic');if(IC[k]){var t=document.createElement('span');t.innerHTML=IC[k];var svg=t.firstChild;if(el.getAttribute('style'))svg.setAttribute('style',el.getAttribute('style'));if(el.classList.contains('chevw'))svg.setAttribute('class','chev');el.replaceWith(svg);}});
+  $$('[data-icon]',root).forEach(function(el){var m=/^vigia(\d+)$/.exec(el.getAttribute('data-icon'));if(m){el.innerHTML=vigia(+m[1]);el.removeAttribute('data-icon');el.style.display='inline-flex';}});
+  $$('.ring-slot',root).forEach(function(el){var t=document.createElement('span');t.innerHTML=ring(+el.getAttribute('data-v'),+el.getAttribute('data-s'));el.replaceWith(t.firstChild);});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rowHTML(id,o){
+  o=o||{}; var it=I[id]; if(!it) return '';
+  var tileCls='tile'+(it.tipo==='aviso'?' alert':'');
+  var meta=it.warnRow?'<i class="warn">'+IC.warn+esc(it.warnRow)+'</i>':'<i>'+esc(it.meta)+'</i>';
+  var ttl=it.corto||it.titulo;
+  var trail=it.tipo==='aviso'?'<span class="chip alert">'+(id==='sonnet-46'?'Hoy':'Plazo')+'</span>':ring(it.encaje,o.rs||42);
+  return '<div class="row" data-open="'+id+'"><span class="'+tileCls+'">'+IC[GLYPH[it.tipo]]+'</span><div class="rt"><b>'+esc(ttl)+'</b><span>'+esc(it.linea)+'</span>'+(o.nometa?'':meta)+'</div>'+trail+'</div>';
+}
+function setHTML(sel,html){var el=$(sel);el.innerHTML=html;icons(el);return el;}
+
+/* ---------- Hoy ---------- */
+var hoyChip=0;
+function renderHoy(){
+  setHTML('#hoychips',HOYCHIPS.map(function(c,i){var n=c[1]?HOYPOOL.filter(function(id){return I[id].proy.indexOf(c[1])>-1;}).length:HOYPOOL.length;return '<button class="fchip'+(i===hoyChip?' on':'')+'" data-hc="'+i+'">'+c[0]+' <small>'+n+'</small></button>';}).join(''));
+  var key=HOYCHIPS[hoyChip][1];
+  var ids=HOYPOOL.filter(function(id){return !key||I[id].proy.indexOf(key)>-1;}).sort(function(a,b){return I[b].encaje-I[a].encaje;}).slice(0,3);
+  setHTML('#hoylist',ids.map(function(id){return rowHTML(id);}).join(''));
+  setHTML('#hoyfree',['klieg','kanvas-studio'].map(function(id){var it=I[id];return '<div class="tilecard tap" data-open="'+id+'"><span class="tile sm">'+IC[GLYPH[it.tipo]]+'</span><b>'+esc(it.titulo)+'</b><span class="d">'+esc(it.linea)+'</span><span class="chip free">'+(id==='kanvas-studio'?'Gratis · MIT':'Gratis')+'</span></div>';}).join(''));
+}
+
+/* ---------- Radar ---------- */
+var radarSeg='plugins', radarF={};
+function renderRadar(){
+  var ids=RADAR[radarSeg].slice().sort(function(a,b){return I[b].encaje-I[a].encaje;});
+  if(radarF.gratis) ids=ids.filter(function(id){return I[id].gratis;});
+  if(radarF.compat) ids=ids.filter(function(id){return !I[id].incompat;});
+  if(radarF.oficial) ids=ids.filter(function(id){return I[id].conf==='Oficial'||I[id].conf==='Verificado';});
+  var sub={plugins:'524 plugins nuevos en el catálogo de Hermes desde el 19 nov. <b>'+RADAR.plugins.length+' encajan contigo.</b>',conectores:'Conectores MCP nuevos para Hermes. <b>'+RADAR.conectores.length+' encajan contigo.</b>',funciones:'Lo nuevo en Hermes y Claude que <b>cambia cómo trabajas</b>.'}[radarSeg];
+  $('#radarsub').innerHTML=sub;
+  if(!ids.length){
+    setHTML('#radarlist','<div class="empty" style="padding:30px 22px 22px"><span class="em"><i data-ic="radar"></i></span><b>Nada con estos filtros</b><p>Ningún '+(radarSeg==='funciones'?'cambio':radarSeg.slice(0,-1))+' oficial nuevo encaja contigo esta semana. Los de la comunidad pasan la revisión de Nous.</p><button class="btn pla sm" data-clearf>Quitar filtros</button></div>');
+  } else setHTML('#radarlist',ids.map(function(id){return rowHTML(id);}).join(''));
+  $('#radarfoot').textContent=radarSeg==='funciones'?'Solo novedades oficiales, con enlace al changelog de cada producto.':'Comunidad: pasa la revisión del catálogo de Nous y se instala fijado al commit revisado, pero no es oficial.';
+}
+
+/* ---------- Noticias ---------- */
+var newsSeg='todo';
+function renderNews(){
+  var h='';
+  if(newsSeg==='todo'){
+    var f=I.flux31;
+    h+='<article class="card story tap" data-open="flux31"><div class="hero-top"><span class="tile sm">'+IC.photo+'</span><span class="meta">Black Forest Labs · 3 dic</span><span class="sp"></span>'+ring(f.encaje,42)+'</div>'+
+       '<h2>FLUX 3.1: imágenes generadas y editadas en unos 3 segundos</h2><div class="kicker" style="margin-top:6px">En 30 segundos</div>'+
+       '<p style="margin-top:6px">Edita por máscaras sin tocar el resto, cambia o traduce el texto de una imagen manteniendo la tipografía y llega a 4K. En rankings externos queda por encima de Nano Banana 2.1, según BFL.</p>'+
+       '<div class="inl"><span class="chip">Webs</span><span class="chip">Vídeo</span><span class="chip">Desde 0,015 $/imagen · −50 % hasta el 17 dic</span></div>'+
+       '<div class="stf"><button class="btn tin sm" data-explain><i data-ic="play"></i><span>Explícamelo en 30 s</span></button><span class="sp"></span><button class="iconbtn sm save" aria-label="Guardar"><i data-ic="bookmark"></i></button></div></article>';
+    h+='<div class="group" style="margin-top:12px">'+['qwen4','haiku-55','sonnet-46','fable-52'].map(function(id){return rowHTML(id);}).join('')+'</div>';
+    h+='<p class="foot">Cada noticia enlaza su fuente original. Vigía no publica nada que no haya podido comprobar.</p>';
+  } else if(newsSeg==='modelos'){
+    h+='<div class="group">'+['qwen4','flux31','haiku-55','fable-52'].map(function(id){return rowHTML(id);}).join('')+'</div>';
+  } else if(newsSeg==='gratis'){
+    h+='<p class="sub" style="margin:2px 4px 0">Gratis de verdad: sin cuentas de pago, con licencia y límites a la vista.</p><div class="group">'+['qwen4','design-review','klieg','kanvas-studio'].map(function(id){return rowHTML(id);}).join('')+'</div>';
+  } else {
+    h+='<div class="empty"><span class="em"><i data-ic="flask"></i></span><b>Nada que encaje esta semana</b><p>No hemos visto ningún descubrimiento que cambie algo en tus proyectos. Cuando lo haya, irá a tu resumen.</p><button class="btn pla sm" data-newsall>Ver todo igualmente</button></div>';
+  }
+  setHTML('#newsbody',h);
+}
+
+/* ---------- Proyectos ---------- */
+function renderProj(){
+  setHTML('#projlist',PROJ.map(function(p){
+    var key=p.key||p.n;
+    return '<article class="card proj"><h3>'+esc(p.n)+'</h3><div class="stk">'+p.stack.map(function(s){return '<span class="chip">'+esc(s)+'</span>';}).join('')+'</div>'+
+      '<div class="n">'+p.ids.length+' novedades encajan</div>'+
+      p.ids.slice(0,3).map(function(id){return '<div class="mini" data-open="'+id+'">'+ring(I[id].encaje,28)+'<b>'+esc(I[id].corto||I[id].titulo)+'</b><i data-ic="chevR" class="chevw"></i></div>';}).join('')+'</article>';
+  }).join(''));
+}
+
+/* ---------- Preguntar ---------- */
+var qa=0;
+function renderAsk(){
+  var x=QA[qa];
+  setHTML('#chat','<div class="q">'+esc(x.q)+'</div><div class="ans"><p>'+esc(x.a)+'</p><div class="group">'+x.ids.map(function(id){return rowHTML(id,{rs:36});}).join('')+'</div><p class="src">'+esc(x.src)+'</p></div>');
+  setHTML('#sugs',QA.map(function(y,i){return i===qa?'':'<button data-qa="'+i+'">'+esc(y.q)+'</button>';}).join(''));
+}
+
+/* ---------- Widgets ---------- */
+function renderWidgets(){
+  setHTML('#wgrows',['design-review','hype','qwen4'].map(function(id){return '<div class="wr">'+ring(I[id].encaje,34)+'<div class="wtx" style="min-width:0"><b>'+esc(I[id].corto||I[id].titulo)+'</b><span>'+esc(I[id].wl||I[id].linea)+'</span></div></div>';}).join(''));
+}
+
+/* ---------- Ficha ---------- */
+var curItem='design-review';
+function renderDetail(id){
+  curItem=id; var it=I[id];
+  var h='<div class="dhead"><span class="tile lg'+(it.tipo==='aviso'?' alert':'')+'">'+IC[GLYPH[it.tipo]]+'</span><div style="min-width:0"><div class="dkind">'+esc(it.kind)+'</div><h1 class="dt">'+esc(it.titulo)+'</h1><div class="dby">'+esc(it.by)+'</div></div></div>';
+  h+='<div class="card dfit">'+ring(it.encaje,58)+'<div class="dtx"><b>Encaje '+it.encaje+'</b><span>Con '+it.proy.map(esc).join(' y ')+'</span></div></div>';
+  if(it.warn) h+='<div class="dwarn">'+IC.warn+'<span>'+esc(it.warn)+'</span></div>';
+  h+='<h4 class="dh">Qué es</h4><p class="dp">'+esc(it.que)+'</p>';
+  h+='<h4 class="dh">Por qué a ti</h4><ul class="ul">'+it.porque.map(function(p){return '<li>'+IC.check+'<span>'+esc(p)+'</span></li>';}).join('')+'</ul>';
+  h+='<h4 class="dh">Coste y requisitos</h4><div class="group kv" style="margin-top:0">'+it.datos.map(function(d){return '<div class="srow"><span>'+esc(d[0])+'</span><span class="'+(d[2]||'')+'">'+esc(d[1])+'</span></div>';}).join('')+'</div>';
+  if(it.cmd) h+='<h4 class="dh">'+(it.cmdT||'Instalar')+'</h4><div class="code"><code>'+esc(it.cmd)+'</code><button class="iconbtn sm" aria-label="Copiar" data-copy>'+IC.copy+'</button></div>';
+  h+='<p class="dsrc"><b>Fuente:</b> '+esc(it.fuente)+'<br>Comprobado hoy a las 13:30.</p>';
+  if(it.conf==='Comunidad') h+='<p class="dsrc">Comunidad: pasa la revisión del catálogo de Nous y se instala fijado al commit revisado, pero no es oficial.</p>';
+  setHTML('#det',h);
+  var cta=$('#ctaMain');
+  cta.querySelector('span').textContent=it.cta||'Enviar a Hermes';
+  cta.setAttribute('data-sheet',it.cta?'remind':'send');
+  $('#det').scrollTop=0;
+}
+
+/* ---------- navegación ---------- */
+var phone=$('#phone'), cur='hoy', backTo='hoy';
+function show(id,opt){
+  opt=opt||{};
+  closeSheets();
+  $$('.scr').forEach(function(s){s.classList.remove('on','under','push','scrolled');});
+  var el=$('#s-'+id); if(!el) return;
+  el.classList.add('on'); if(opt.push) el.classList.add('push');
+  if(id==='avisos'){$('#s-hoy').classList.add('on','under');}
+  var tabbed=['hoy','radar','noticias','proyectos'].indexOf(id)>-1;
+  $('#tabbar').style.display=tabbed?'flex':'none';
+  $$('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-go')===id);});
+  phone.classList.toggle('wall',id==='lock'||id==='widgets');
+  phone.classList.toggle('la-on',id==='widgets');
+  var sc=el.querySelector('.scroll'); if(sc&&!opt.keepScroll) sc.scrollTop=0;
+  cur=id; islandVis(); renderPanel();
+}
+function openDetail(id){ if(!I[id]) return; if(cur!=='detalle') backTo=cur; renderDetail(id); show('detalle',{push:true}); }
+
+/* ---------- hojas ---------- */
+function closeSheets(){ $$('.sheet').forEach(function(s){ if(s.id) s.classList.remove('on'); }); $('#dimmer').classList.remove('on'); }
+function openSheet(kind){
+  var it=I[curItem];
+  if(kind==='remind'){ var b=$('#ctaMain span'); b.textContent=it.cta==='Entendido'?'Hecho':'Te lo recordaré el 12 dic'; return; }
+  if(kind==='send'){ $('#sendtext').textContent=it.encargo||('Revisa «'+it.titulo+'» y dime si encaja con mis proyectos.'); $('#sendproj').textContent=(it.proy[0]||'General')+' ›'; }
+  if(kind==='tell'){ tellMode='li'; $$('#tellseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')==='li');}); fillTell(); }
+  $('#dimmer').classList.add('on'); $('#sheet-'+kind).classList.add('on');
+}
+var tellMode='li';
+function fillTell(){ var it=I[curItem]; $('#telltext').textContent= tellMode==='li' ? (it.li||('Novedad que encaja con mi trabajo: '+it.titulo+'. '+it.linea+'.')) : (it.cli||it.linea+'.'); }
+function islandVis(){ var isl=$('#island'); isl.style.display=(cur==='widgets'||(APP&&!isl.classList.contains('live')))?'none':'flex'; }
+function goLive(){
+  var isl=$('#island'), it=I[curItem];
+  $('#ilL').innerHTML=vigia(20)+'<span>'+esc(it.titulo.length>16?it.titulo.slice(0,15)+'…':it.titulo)+'</span>';
+  $('#ilR').innerHTML='<span class="pg">1/4</span>';
+  isl.classList.add('live'); islandVis();
+  setTimeout(function(){ $('#ilR').innerHTML='<span class="pg">2/4</span>'; },1800);
+}
+
+/* ---------- panel ---------- */
+function renderPanel(){
+  if(!$('#pnav').children.length){
+    $('#pnav').innerHTML=ORDER.map(function(k,i){return '<li><button data-p="'+k+'"><span class="n">'+(i+1)+'</span>'+LABEL[k]+'</button></li>';}).join('');
+  }
+  $$('#pnav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===cur);});
+  var n=NOTES[cur]; $('#pnotes').innerHTML='<h3>'+n[0]+'</h3>'+n.slice(1).map(function(p){return '<p>'+p+'</p>';}).join('');
+  var swT=$('#swTheme'), swG=$('#swGlass'); if(swT) swT.classList.toggle('on',phone.getAttribute('data-theme')==='light'); if(swG) swG.classList.toggle('on',phone.getAttribute('data-glass')==='tinted');
+  $$('.pseg').forEach(function(s){var c=s.getAttribute('data-ctl');$$('button',s).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===phone.getAttribute('data-'+c));});});
+}
+function setCtl(c,v){ phone.setAttribute('data-'+c,v); try{localStorage.setItem('vigia-'+c,v);}catch(e){} renderPanel(); }
+
+/* ---------- eventos ---------- */
+phone.addEventListener('click',function(e){
+  var t=e.target;
+  var sv=t.closest('.save'); if(sv){ e.stopPropagation(); var on=!sv.classList.contains('saved'); sv.classList.toggle('saved',on); sv.innerHTML=on?IC.bookmarkF:IC.bookmark; return; }
+  var sw=t.closest('.sw'); if(sw){ sw.classList.toggle('on'); if(sw.id==='swTheme') setCtl('theme',sw.classList.contains('on')?'light':'dark'); if(sw.id==='swGlass') setCtl('glass',sw.classList.contains('on')?'tinted':'clear'); return; }
+  if(t.closest('[data-copy]')){ var cb=t.closest('[data-copy]'); cb.innerHTML=IC.check; cb.style.color='var(--free)'; return; }
+  if(t.closest('[data-close]')){ closeSheets(); return; }
+  if(t.closest('#dimmer')){ closeSheets(); return; }
+  if(t.closest('#dosend')){ closeSheets(); goLive(); return; }
+  var sh=t.closest('[data-sheet]'); if(sh){ openSheet(sh.getAttribute('data-sheet')); return; }
+  var tf=t.closest('[data-tellfor]'); if(tf){ curItem=tf.getAttribute('data-tellfor'); openSheet('tell'); return; }
+  var tsb=t.closest('#tellseg button'); if(tsb){ tellMode=tsb.getAttribute('data-v'); $$('#tellseg button').forEach(function(b){b.classList.toggle('on',b===tsb);}); fillTell(); return; }
+  var ws=t.closest('#whenseg button'); if(ws){ $$('#whenseg button').forEach(function(b){b.classList.toggle('on',b===ws);}); return; }
+  if(t.closest('#listen')){ var l=$('#listen'), p=l.classList.toggle('playing'); l.querySelector('.pl').innerHTML=p?IC.pause:IC.play; l.querySelector('.lb').innerHTML=p?'0:12 / 3:04':'Escuchar<span class="nx"> · 3 min</span>'; return; }
+  if(t.closest('#remind')){ var r=$('#remind'); r.querySelector('span').textContent='Te lo recordaré el 12 dic'; r.classList.remove('tin'); r.classList.add('pla'); return; }
+  var ex=t.closest('[data-explain]'); if(ex){ var on2=ex.classList.toggle('playing'); ex.querySelector('svg').outerHTML=on2?IC.pause:IC.play; ex.querySelector('span').textContent=on2?'Escuchando… 0:30':'Explícamelo en 30 s'; return; }
+  var hc=t.closest('[data-hc]'); if(hc){ hoyChip=+hc.getAttribute('data-hc'); renderHoy(); return; }
+  var rs=t.closest('#radarseg button'); if(rs){ radarSeg=rs.getAttribute('data-v'); $$('#radarseg button').forEach(function(b){b.classList.toggle('on',b===rs);}); renderRadar(); return; }
+  var rf=t.closest('#radarchips [data-f]'); if(rf){ var f=rf.getAttribute('data-f'); radarF[f]=!radarF[f]; rf.classList.toggle('on',radarF[f]); renderRadar(); return; }
+  if(t.closest('[data-clearf]')){ radarF={}; $$('#radarchips [data-f]').forEach(function(b){b.classList.remove('on');}); renderRadar(); return; }
+  var ns=t.closest('#newsseg button'); if(ns){ newsSeg=ns.getAttribute('data-v'); $$('#newsseg button').forEach(function(b){b.classList.toggle('on',b===ns);}); renderNews(); return; }
+  if(t.closest('[data-newsall]')){ newsSeg='todo'; $$('#newsseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')==='todo');}); renderNews(); return; }
+  var qb=t.closest('[data-qa]'); if(qb){ qa=+qb.getAttribute('data-qa'); renderAsk(); return; }
+  if(t.closest('[data-back]')){ show(backTo); return; }
+  var op=t.closest('[data-open]'); if(op){ openDetail(op.getAttribute('data-open')); return; }
+  var go=t.closest('[data-go]'); if(go){ show(go.getAttribute('data-go')); return; }
+});
+$$('.scroll').forEach(function(sc){ sc.addEventListener('scroll',function(){ var s=sc.closest('.scr'); if(s) s.classList.toggle('scrolled',sc.scrollTop>40); },{passive:true}); });
+$('#panel').addEventListener('click',function(e){
+  var b=e.target.closest('[data-p]'); if(b){ var k=b.getAttribute('data-p'); if(k==='detalle') openDetail(curItem||'design-review'); else show(k); return; }
+  var c=e.target.closest('.pseg button'); if(c){ setCtl(c.parentNode.getAttribute('data-ctl'),c.getAttribute('data-v')); }
+});
+document.addEventListener('keydown',function(e){
+  if(e.target.isContentEditable) return;
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+  var i=ORDER.indexOf(cur); i=(i+(e.key==='ArrowRight'?1:-1)+ORDER.length)%ORDER.length;
+  var k=ORDER[i]; if(k==='detalle') openDetail(curItem||'design-review'); else show(k);
+});
+
+/* ---------- arranque ---------- */
+$('#sbic').innerHTML=IC.signal+IC.wifi+IC.battery;
+icons(document);
+renderHoy(); renderRadar(); renderNews(); renderProj(); renderAsk(); renderWidgets(); renderDetail('design-review');
+
+var P=new URLSearchParams(location.search);
+var INST = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+var APP = P.get('app')==='1' || (P.get('app')!=='0' && P.get('bare')!=='1' && (INST || (window.matchMedia && matchMedia('(max-width: 520px) and (hover: none) and (pointer: coarse)').matches)));
+if(P.get('inst')==='1') INST=true;
+var hostVars=getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim();
+if(P.get('bare')==='1') document.body.classList.add('bare');
+else if(APP){ document.documentElement.classList.add('appmode'); document.body.classList.add('app'); if(INST) document.body.classList.add('inst'); }
+else if(!hostVars) document.body.classList.add('standalone');
+if(P.get('st')) phone.style.setProperty('--st',P.get('st')+'px'); if(P.get('sbo')) phone.style.setProperty('--sbo',P.get('sbo')+'px');
+var th=P.get('theme'), gl=P.get('glass');
+try{ th=th||localStorage.getItem('vigia-theme'); gl=gl||localStorage.getItem('vigia-glass'); }catch(e){}
+if(th) phone.setAttribute('data-theme',th); if(gl) phone.setAttribute('data-glass',gl);
+if(P.get('seg')){ radarSeg=P.get('seg'); $$('#radarseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===radarSeg);}); renderRadar(); }
+if(P.get('news')){ newsSeg=P.get('news'); $$('#newsseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===newsSeg);}); renderNews(); }
+var s0=P.get('s')||(APP?'lock':'hoy');
+if(s0==='detalle') openDetail(P.get('item')||'design-review'); else show(s0);
+if(P.get('sheet')) openSheet(P.get('sheet'));
+if(P.get('live')==='1') goLive();
+var y=+P.get('y'); if(y){ var sc=$('#s-'+cur+' .scroll'); if(sc){ sc.scrollTop=y; $('#s-'+cur).classList.toggle('scrolled',y>40);} }
+
+/* escala del dispositivo dentro del chat */
+function fitApp(){ var vw=window.innerWidth, vh=window.innerHeight; phone.style.setProperty('--fitk',Math.min(vw/402,vh/874).toFixed(4)); }
+function fit(){ if(document.body.classList.contains('app')){ fitApp(); return; } if(document.body.classList.contains('bare')) return; var w=$('#stage').clientWidth; var k=Math.min(1,(w-2)/426); $('#device').style.setProperty('--k',k); $('#devwrap').style.setProperty('--k',k); }
+fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe($('#stage')); window.addEventListener('resize',fit);
+if(APP) document.addEventListener('touchstart',function(){}, {passive:true});
+window.__vigiaReady=true;
+})();
+</script>
+</body>
+</html>
