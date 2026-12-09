@@ -998,7 +998,10 @@ function renderRadar(){
   var sub={plugins:esc(EXTRA.radarinfo.plugins)+' <b>'+RADAR.plugins.length+' encajan contigo.</b>',conectores:'Conectores MCP nuevos para Hermes. <b>'+RADAR.conectores.length+' encajan contigo.</b>',funciones:'Lo nuevo en Hermes y Claude que <b>cambia cómo trabajas</b>.'}[radarSeg];
   $('#radarsub').innerHTML=sub;
   if(!ids.length){
-    setHTML('#radarlist','<div class="empty" style="padding:30px 22px 22px"><span class="em"><i data-ic="radar"></i></span><b>Nada con estos filtros</b><p>Ningún '+(radarSeg==='funciones'?'cambio':radarSeg.slice(0,-1))+' oficial nuevo encaja contigo esta semana. Los de la comunidad pasan la revisión de Nous.</p><button class="btn pla sm" data-clearf>Quitar filtros</button></div>');
+    var conF=radarF.gratis||radarF.compat||radarF.oficial, nom={plugins:'plugin',conectores:'conector',funciones:'cambio'}[radarSeg];
+    setHTML('#radarlist', conF
+      ? '<div class="empty" style="padding:30px 22px 22px"><span class="em"><i data-ic="radar"></i></span><b>Nada con estos filtros</b><p>Ningún '+nom+' oficial nuevo encaja contigo esta semana. Los de la comunidad pasan la revisión de Nous.</p><button class="btn pla sm" data-clearf>Quitar filtros</button></div>'
+      : '<div class="empty" style="padding:30px 22px 22px"><span class="em"><i data-ic="radar"></i></span><b>Nada nuevo esta semana</b><p>'+(radarSeg==='funciones'?'Nada nuevo en Hermes ni en Claude que cambie cómo trabajas.':'Ningún '+nom+' nuevo encaja contigo. Vigía lo mira cada mañana y cada tarde.')+'</p></div>');
   } else setHTML('#radarlist',ids.map(function(id){return rowHTML(id);}).join(''));
   $('#radarfoot').textContent=radarSeg==='funciones'?'Solo novedades oficiales, con enlace al changelog de cada producto.':'Comunidad: pasa la revisión del catálogo de Nous y se instala fijado al commit revisado, pero no es oficial.';
 }
@@ -1048,7 +1051,7 @@ function renderAsk(){
   if(!QA.length){ setHTML('#chat','<div class="empty" style="padding:26px 18px"><span class="em"><i data-ic="bubble"></i></span><b>Pregúntale a Hermes</b><p>Escribe abajo tu pregunta: se abre tu chat con Hermes en WhatsApp y te contesta con fuentes.</p></div>'); setHTML('#sugs',''); return; }
   if(qa>=QA.length) qa=0;
   var x=QA[qa];
-  setHTML('#chat','<div class="q">'+esc(x.q)+'</div><div class="ans"><p>'+esc(x.a)+'</p><div class="group">'+x.ids.map(function(id){return rowHTML(id,{rs:36});}).join('')+'</div><p class="src">'+esc(x.src)+'</p></div>');
+  setHTML('#chat','<div class="q">'+esc(x.q)+'</div><div class="ans"><p>'+esc(x.a)+'</p><div class="group">'+x.ids.filter(function(id){return I[id];}).map(function(id){return rowHTML(id,{rs:36});}).join('')+'</div>'+(x.src?'<p class="src">'+esc(x.src)+'</p>':'')+'</div>');
   setHTML('#sugs',QA.map(function(y,i){return i===qa?'':'<button data-qa="'+i+'">'+esc(y.q)+'</button>';}).join(''));
 }
 
@@ -1198,7 +1201,7 @@ function encargoTexto(){
 
 /* ---------- datos del día: datos.json, que escribe el motor (si falla, queda la muestra) ---------- */
 function hace(ts){ var d=new Date(ts); if(!ts||isNaN(d)) return ''; var m=Math.round((Date.now()-d)/60000); if(m<1) return 'ahora'; if(m<60) return 'hace '+m+' min'; var h=Math.round(m/60); if(h<24) return 'hace '+h+' h'; var dd=Math.round(h/24); return dd===1?'ayer':'hace '+dd+' días'; }
-function quedan(f){ var d=new Date(f+'T23:59:59'); if(!f||isNaN(d)) return 'Con plazo'; var n=Math.ceil((d-Date.now())/86400000); return n<=0?'Hoy':n===1?'Queda 1 día':'Quedan '+n+' días'; }
+function quedan(f){ var d=new Date(f+'T00:00:00'); if(!f||isNaN(d)) return 'Con plazo'; var h=new Date(); h.setHours(0,0,0,0); var n=Math.round((d-h)/86400000); return n<0?'Cerrado':n===0?'Hoy':n===1?'Queda 1 día':'Quedan '+n+' días'; }
 function heroHTML(H){ var it=I[H.id];
   return '<div class="hero-top"><span class="chip acc">'+esc(H.chip||'Imprescindible')+'</span><span class="meta"><span class="nx">'+esc(H.fuente||it.kind||'')+' · </span>'+esc(H.cuando||hace(it.ts))+'</span><span class="sp"></span>'+ring(it.encaje,46)+'</div>'+
     '<h2 class="hero-t">'+esc(H.titulo||it.titulo)+'</h2><p class="hero-p">'+esc(H.texto||it.linea||'')+'</p>'+
