@@ -421,17 +421,23 @@ body.app .devwrap{width:100vw;height:100vh;height:100dvh}
 body.app .device{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
 body.app .side,body.app .sb,body.app .homeind{display:none}
 body.app .phone{width:100%;height:100%;border-radius:0;--st:max(env(safe-area-inset-top),10px);--sbo:max(24px,calc(env(safe-area-inset-bottom) - 10px));-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none}
-body.app .phone.wall{background:#000}
 body.app .island{top:max(8px,calc(env(safe-area-inset-top) - 51px))}
 body.app .island.live{width:214px}
-body.app #s-lock,body.app #s-widgets{inset:auto;left:50%;top:50%;width:402px;height:874px;transform:translate(-50%,-50%) scale(var(--fitk,1))}
+body.app #s-lock,body.app #s-widgets{inset:auto;left:50%;top:var(--simtop,120px);width:402px;height:874px;transform:translateX(-50%) scale(var(--fitk,.8));transform-origin:50% 0;border-radius:50px;overflow:hidden;box-shadow:0 0 0 1px var(--sep),0 24px 60px -24px rgba(0,0,0,.55)}
+.simbar{display:none}
+body.app.sim .simbar{display:flex;position:absolute;top:var(--st);left:12px;right:12px;height:52px;align-items:center;gap:8px;z-index:60}
+.simt{flex:1;min-width:0;text-align:center}
+.simt b{display:block;font:600 16px/20px var(--sf);letter-spacing:-.35px;color:var(--label)}
+.simt span{display:block;font:400 12.5px/16px var(--sf);color:var(--label2);letter-spacing:-.1px}
+.a2hs{display:none}
+body.app:not(.inst) .a2hs{display:flex;align-items:center;gap:11px;background:var(--surface);border-radius:18px;padding:9px 8px 9px 11px;margin:4px 0 6px}
+body.app .a2hs.gone{display:none}
+.a2hs .tile{background:var(--accentSoft);color:var(--accent)}
+.a2t{flex:1;min-width:0}
+.a2t b{display:block;font:600 15px/20px var(--sf);letter-spacing:-.3px}
+.a2t span{display:block;font:400 13px/17px var(--sf);color:var(--label2);letter-spacing:-.1px}
 .only-app{display:none}
 body.app .only-app{display:block}
-.lkhint{position:absolute;left:24px;right:24px;text-align:center;font:500 13px/17px var(--sf);color:rgba(255,255,255,.66);letter-spacing:-.1px;pointer-events:none;text-wrap:balance}
-.lkhint.b{bottom:52px}
-.lkhint.t{top:16px}
-body.app.inst .lkhint.t{display:none}
-body.app:not(.inst) .lkhint.b{display:none}
 
 @container (max-width: 385px){ .nx{display:none} }
 
@@ -489,7 +495,6 @@ body.app:not(.inst) .lkhint.b{display:none}
             <h4>Qwen4 abierto y gratis, FLUX 3.1 a mitad de precio</h4>
             <p>Y además: Claude Haiku 5.5, Sonnet 4.6 sale hoy del selector y la web de Claude Design cierra el 14 dic.</p>
           </article>
-          <div class="lkhint t only-app">Para verla a pantalla completa: Compartir › Añadir a pantalla de inicio</div><div class="lkhint b only-app">Toca un aviso para abrir Vigía</div>
           <span class="lkb l"><i data-ic="torch"></i></span><span class="lkb r"><i data-ic="camera"></i></span>
         </section>
 
@@ -497,6 +502,7 @@ body.app:not(.inst) .lkhint.b{display:none}
         <section class="scr" id="s-hoy" data-tab="hoy"><div class="fadeb"></div>
           <div class="navbar">Hoy</div>
           <div class="scroll">
+            <div class="a2hs" id="a2hs"><span class="tile sm"><i data-ic="share"></i></span><div class="a2t"><b>Ábrela a pantalla completa</b><span>Compartir › Añadir a pantalla de inicio</span></div><button class="iconbtn sm" id="a2hsX" aria-label="Cerrar"><i data-ic="x"></i></button></div>
             <div class="top"><span class="eyebrow">Martes 8 dic</span><button class="iconbtn glass" data-go="avisos" aria-label="Avisos"><i data-ic="bell"></i></button></div>
             <h1 class="lt">Hoy</h1>
             <div class="sumrow"><p class="sub">7 novedades para ti · 4 min</p><button class="btn tin sm" id="listen"><span class="pl"><i data-ic="play"></i></span><span class="wave"><i></i><i></i><i></i><i></i></span><span class="lb">Escuchar<span class="nx"> · 3 min</span></span></button></div>
@@ -639,12 +645,12 @@ body.app:not(.inst) .lkhint.b{display:none}
             <div class="only-app">
               <div class="shl">Prototipo</div>
               <div class="group" style="margin-top:0">
-                <div class="srow tap" data-go="lock"><span>Pantalla de bloqueo</span><i data-ic="chevR" class="chevw"></i></div>
+                <div class="srow tap" data-go="lock"><span>Así te llegan los avisos</span><i data-ic="chevR" class="chevw"></i></div>
                 <div class="srow tap" data-go="widgets"><span>Widgets y Live Activity</span><i data-ic="chevR" class="chevw"></i></div>
                 <div class="srow"><span>Tema claro</span><span class="sw" id="swTheme"></span></div>
                 <div class="srow"><span>Liquid Glass tintado</span><span class="sw" id="swGlass"></span></div>
               </div>
-              <p class="foot">Solo en el prototipo. En la app real, el tema sigue al iPhone y el cristal, al regulador de Liquid Glass de iOS 27.</p>
+              <p class="foot">Prototipo con un día de muestra, el 8 dic: las noticias son reales y las notas de encaje, de ejemplo. En la app real, el tema sigue al iPhone y el cristal, al regulador de Liquid Glass de iOS 27.</p>
             </div>
           </div>
         </section>
@@ -689,6 +695,8 @@ body.app:not(.inst) .lkhint.b{display:none}
           </div>
           <button class="sbtn glass" data-go="preguntar" aria-label="Preguntar"><i data-ic="search"></i></button>
         </nav>
+
+        <div class="simbar" id="simbar"><button class="iconbtn glass" data-go="avisos" aria-label="Volver"><i data-ic="chevL"></i></button><div class="simt"><b id="simT">Así te llegan los avisos</b><span id="simS">Simulación · toca un aviso para abrirlo</span></div><span style="width:44px;flex:none"></span></div>
 
         <!-- hojas modales -->
         <div class="dimmer" id="dimmer"></div>
@@ -772,6 +780,7 @@ var IC={
  phonecall:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.4 3.6 9.2 3c.7-.2 1.4.1 1.7.8l1.2 2.9c.3.6.1 1.3-.4 1.7l-1.5 1.2a11 11 0 0 0 4.2 4.2l1.2-1.5c.4-.5 1.1-.7 1.7-.4l2.9 1.2c.7.3 1 1 .8 1.7l-.6 1.8c-.4 1.3-1.7 2.1-3 1.9C10.3 17.6 6.4 13.7 5.5 6.6c-.2-1.3.6-2.6 1.9-3Z"/></svg>',
  bubble:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4c4.7 0 8.5 3.1 8.5 7s-3.8 7-8.5 7c-.9 0-1.8-.1-2.6-.3L5.5 19.5l1.1-3.3C4.7 14.9 3.5 13 3.5 11c0-3.9 3.8-7 8.5-7Z"/></svg>'
 };
+IC.x='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 IC.signal='<svg width="19" height="12" viewBox="0 0 19 12" fill="currentColor"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5.2" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10.4" y="3" width="3.2" height="9" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg>';
 IC.wifi='<svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 2.3c2.4 0 4.6.9 6.3 2.4l1.2-1.3A10.8 10.8 0 0 0 8.5.5 10.8 10.8 0 0 0 1 3.4l1.2 1.3a9 9 0 0 1 6.3-2.4Z"/><path d="M8.5 5.8c1.5 0 2.8.5 3.9 1.4l1.2-1.3a7.7 7.7 0 0 0-10.2 0l1.2 1.3c1.1-.9 2.4-1.4 3.9-1.4Z"/><path d="M8.5 9.2c.6 0 1.2.2 1.6.6L8.5 11.5 6.9 9.8c.4-.4 1-.6 1.6-.6Z"/></svg>';
 IC.battery='<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17.5" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".45"/></svg>';
@@ -1048,6 +1057,9 @@ function show(id,opt){
   $$('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-go')===id);});
   phone.classList.toggle('wall',id==='lock'||id==='widgets');
   phone.classList.toggle('la-on',id==='widgets');
+  var simOn=document.body.classList.contains('app')&&(id==='lock'||id==='widgets');
+  document.body.classList.toggle('sim',simOn);
+  if(simOn){ $('#simT').textContent=id==='lock'?'Así te llegan los avisos':'Widgets y Live Activity'; $('#simS').textContent=id==='lock'?'Simulación · toca un aviso para abrirlo':'Simulación · toca un widget para abrirlo'; fitApp(); }
   var sc=el.querySelector('.scroll'); if(sc&&!opt.keepScroll) sc.scrollTop=0;
   cur=id; islandVis(); renderPanel();
 }
@@ -1088,6 +1100,7 @@ function setCtl(c,v){ phone.setAttribute('data-'+c,v); try{localStorage.setItem(
 /* ---------- eventos ---------- */
 phone.addEventListener('click',function(e){
   var t=e.target;
+  if(t.closest('#a2hsX')){ $('#a2hs').classList.add('gone'); try{localStorage.setItem('vigia-a2hs','off');}catch(err){} return; }
   var sv=t.closest('.save'); if(sv){ e.stopPropagation(); var on=!sv.classList.contains('saved'); sv.classList.toggle('saved',on); sv.innerHTML=on?IC.bookmarkF:IC.bookmark; return; }
   var sw=t.closest('.sw'); if(sw){ sw.classList.toggle('on'); if(sw.id==='swTheme') setCtl('theme',sw.classList.contains('on')?'light':'dark'); if(sw.id==='swGlass') setCtl('glass',sw.classList.contains('on')?'tinted':'clear'); return; }
   if(t.closest('[data-copy]')){ var cb=t.closest('[data-copy]'); cb.innerHTML=IC.check; cb.style.color='var(--free)'; return; }
@@ -1143,14 +1156,21 @@ try{ th=th||localStorage.getItem('vigia-theme'); gl=gl||localStorage.getItem('vi
 if(th) phone.setAttribute('data-theme',th); if(gl) phone.setAttribute('data-glass',gl);
 if(P.get('seg')){ radarSeg=P.get('seg'); $$('#radarseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===radarSeg);}); renderRadar(); }
 if(P.get('news')){ newsSeg=P.get('news'); $$('#newsseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===newsSeg);}); renderNews(); }
-var s0=P.get('s')||(APP?'lock':'hoy');
+try{ if(localStorage.getItem('vigia-a2hs')==='off') $('#a2hs').classList.add('gone'); }catch(e){}
+var s0=P.get('s')||'hoy';
 if(s0==='detalle') openDetail(P.get('item')||'design-review'); else show(s0);
 if(P.get('sheet')) openSheet(P.get('sheet'));
 if(P.get('live')==='1') goLive();
 var y=+P.get('y'); if(y){ var sc=$('#s-'+cur+' .scroll'); if(sc){ sc.scrollTop=y; $('#s-'+cur).classList.toggle('scrolled',y>40);} }
 
 /* escala del dispositivo dentro del chat */
-function fitApp(){ var vw=window.innerWidth, vh=window.innerHeight; phone.style.setProperty('--fitk',Math.min(vw/402,vh/874).toFixed(4)); }
+function fitApp(){
+  if(!document.body.classList.contains('sim')) return;
+  var r=$('#simbar').getBoundingClientRect(), pr=phone.getBoundingClientRect();
+  var top=r.bottom-pr.top+8, bottom=document.body.classList.contains('inst')?30:14;
+  var k=Math.min((pr.width-32)/402,(pr.height-top-bottom)/874);
+  phone.style.setProperty('--fitk',k.toFixed(4)); phone.style.setProperty('--simtop',Math.round(top)+'px');
+}
 function fit(){ if(document.body.classList.contains('app')){ fitApp(); return; } if(document.body.classList.contains('bare')) return; var w=$('#stage').clientWidth; var k=Math.min(1,(w-2)/426); $('#device').style.setProperty('--k',k); $('#devwrap').style.setProperty('--k',k); }
 fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe($('#stage')); window.addEventListener('resize',fit);
 if(APP) document.addEventListener('touchstart',function(){}, {passive:true});
