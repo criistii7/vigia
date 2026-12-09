@@ -1,0 +1,991 @@
+{
+ "v": 1,
+ "muestra": true,
+ "generado": "2026-12-08T13:30:00+01:00",
+ "fecha": "Martes 8 dic",
+ "sub": "7 novedades para ti · 4 min",
+ "semana": "Del 1 al 8 de diciembre",
+ "comprobado": "hoy a las 13:30",
+ "fin": "Lo siguiente llega en tu resumen de las 19:00.",
+ "items": {
+  "hermes-1": {
+   "tipo": "funcion",
+   "kind": "Novedad de Hermes",
+   "titulo": "Hermes 1.0 «Olympus»",
+   "linea": "Nuevo Desktop, MCP en una pantalla y subagentes que retoman tras una caída",
+   "meta": "Oficial · Automatizaciones · Gratis",
+   "encaje": 97,
+   "proy": [
+    "Automatizaciones",
+    "Apps con chat"
+   ],
+   "gratis": true,
+   "conf": "Oficial",
+   "by": "Nous Research · v1.0.0 · hoy 13:23",
+   "que": "La versión 1.0 de Hermes Agent. Rediseña el Desktop y la Webapp, gestiona todos los conectores MCP desde una pantalla, deja los resultados de las rutinas en una Bandeja y permite que los subagentes sigan donde lo dejaron tras un reinicio o una caída. El catálogo pasa de 2.900 plugins.",
+   "porque": [
+    "Tus automatizaciones viven en rutinas: sus resultados llegan a una Bandeja con avisos de no leídos.",
+    "Usas varios conectores: con /mcp enciendes y apagas herramientas sueltas en vivo.",
+    "La caché de prompt se gestiona sola: los chats largos gastan menos."
+   ],
+   "datos": [
+    [
+     "Tu versión",
+     "0.23.1 → 1.0.0"
+    ],
+    [
+     "Precio",
+     "Gratis, código abierto",
+     "ok"
+    ],
+    [
+     "macOS",
+     "Compatible",
+     "ok"
+    ]
+   ],
+   "cmdT": "Actualizar",
+   "cmd": "hermes update",
+   "fuente": "github.com/NousResearch/hermes-agent · release v1.0.0",
+   "encargo": "Haz una copia de seguridad, lee las notas de Hermes 1.0 y dime qué cambia en mis rutinas antes de actualizar.",
+   "li": "Hoy ha salido Hermes 1.0. Lo que más me importa como alguien que automatiza con agentes: las rutinas dejan sus resultados en una bandeja, los subagentes siguen donde lo dejaron si algo se cae y los conectores MCP se gestionan desde una sola pantalla. Esta semana lo pruebo en mis proyectos y os cuento.",
+   "cli": "La herramienta con la que monto tus automatizaciones acaba de sacar su versión 1.0: es más estable, retoma el trabajo si algo se cae y gestiona mejor las conexiones con otros servicios."
+  },
+  "design-review": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "design-review",
+   "linea": "Maquetas clicables revisadas antes de programar",
+   "wl": "Maquetas clicables antes de programar",
+   "meta": "Comunidad · Webs · Gratis",
+   "encaje": 94,
+   "proy": [
+    "Webs para clientes",
+    "Apps con chat"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v0.1.0 · MigueMercedes",
+   "que": "Abre tus maquetas HTML en un visor local tipo Figma: todas las pantallas en un lienzo con flechas de flujo, vista móvil y escritorio, comentarios con chincheta y un panel de decisiones que se guarda en Markdown. Añade /design y una página Design en la Webapp.",
+   "porque": [
+    "Diseñas webs con Hermes: el cliente ve el flujo completo antes de que escribas código.",
+    "Las decisiones quedan escritas en Markdown: menos idas y venidas con el cliente.",
+    "Deja comentarios en las tarjetas de tu kanban de Hermes."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis, sin cuentas nuevas",
+     "ok"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.23.0)",
+     "ok"
+    ],
+    [
+     "macOS",
+     "Compatible",
+     "ok"
+    ],
+    [
+     "Necesita",
+     "Chrome para capturas y PDF"
+    ]
+   ],
+   "cmd": "hermes plugins install design-review",
+   "fuente": "Catálogo de plugins de Hermes · github.com/MigueMercedes/hermes-design-review",
+   "encargo": "Instala design-review en un perfil de pruebas, abre la maqueta de «Webs para clientes» en el visor y dime si merece la pena para enseñar propuestas.",
+   "li": "Antes de programar una web, ahora le enseño al cliente todas las pantallas en un lienzo, con el flujo dibujado y sus comentarios encima. Las decisiones quedan escritas y el desarrollo empieza sin sorpresas. Lo hago con design-review, un plugin nuevo para Hermes.",
+   "cli": "Antes de programar te enseño todas las pantallas en un lienzo, con el recorrido dibujado. Puedes dejar comentarios encima y las decisiones quedan apuntadas, así no hay sorpresas cuando empiece a programar."
+  },
+  "hype": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "hype",
+   "linea": "Convierte lo que construyes en un tráiler de 30 a 90 s",
+   "meta": "Comunidad · Vídeo · Usa tu modelo",
+   "wl": "Tu trabajo, en un tráiler de 30–90 s",
+   "encaje": 91,
+   "proy": [
+    "Edición de vídeo",
+    "Tu perfil"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v1.0.1 · asdugit",
+   "que": "Con /hype lee la sesión y monta un tráiler de lanzamiento de lo que has construido, con los cambios, la salida del terminal y las pruebas reales como prueba. Siete estilos, en 16:9 y 9:16, de 30 a 90 segundos.",
+   "porque": [
+    "Enseñar lo que construyes es la forma más rápida de demostrar nivel en LinkedIn.",
+    "Sale en 9:16 para reels y en 16:9 para la web del proyecto.",
+    "Con plantillas gasta pocas llamadas; el modo «Director» cuesta unos dólares por vídeo."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis; gasta tokens de tu modelo"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.22.5)",
+     "ok"
+    ],
+    [
+     "Necesita",
+     "Chromium y ffmpeg"
+    ],
+    [
+     "Ojo",
+     "Las capturas salen tal cual: revisa el guion"
+    ]
+   ],
+   "cmd": "hermes plugins install hype",
+   "fuente": "Catálogo de plugins de Hermes · github.com/asdugit/hermes-hype",
+   "encargo": "Instala hype en un perfil de pruebas y prepara un tráiler de 30 s, en 9:16, del último proyecto que cerramos. No lo publiques.",
+   "li": "Un plugin nuevo para Hermes convierte una sesión de trabajo en un tráiler de 30 a 90 segundos, con los cambios reales y las pruebas que pasaron. Me parece la forma más honesta de enseñar lo que construyes. Lo pruebo esta semana.",
+   "cli": "Al terminar tu proyecto te puedo entregar un vídeo corto que enseña lo que se ha construido, listo para redes."
+  },
+  "klieg": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "klieg",
+   "linea": "Motion design renderizado a MP4 en local, sin claves de API",
+   "meta": "Comunidad · Vídeo · Gratis",
+   "encaje": 88,
+   "proy": [
+    "Edición de vídeo",
+    "Webs para clientes"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v0.3.1 · LangerSword",
+   "que": "Tu Hermes diseña escenas animadas (tipografía en movimiento, transiciones, rótulos, cortinillas de logo, explicativos) y las renderiza a MP4 o GIF en tu ordenador, sin claves de API. También controla Blender y otras herramientas 3D.",
+   "porque": [
+    "Rótulos y cortinillas para tus vídeos sin abrir After Effects.",
+    "Render fotograma a fotograma: el movimiento sale suave y comprobado.",
+    "Las escenas pueden ser HTML + GSAP, el mismo lenguaje de tus webs."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis, sin claves de API",
+     "ok"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.22.0)",
+     "ok"
+    ],
+    [
+     "macOS",
+     "Compatible",
+     "ok"
+    ]
+   ],
+   "cmd": "hermes plugins install klieg",
+   "fuente": "Catálogo de plugins de Hermes · github.com/LangerSword/hermes-klieg",
+   "encargo": "Instala klieg y crea una cortinilla de 3 s con mi logo para los vídeos de «Edición de vídeo»."
+  },
+  "kanvas-studio": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "kanvas-studio",
+   "linea": "Motor de diseño local: kits de marca, maquetas y control visual",
+   "meta": "Comunidad · Webs · Gratis",
+   "warnRow": "Pide Hermes 0.23.3",
+   "encaje": 86,
+   "proy": [
+    "Webs para clientes"
+   ],
+   "gratis": true,
+   "incompat": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v0.5.0 · ranggaoscar",
+   "warn": "Pide Hermes 0.23.3 o superior. Tienes la 0.23.1.",
+   "que": "Motor de diseño visual de código abierto (MIT) que tu agente maneja por MCP: kits de marca, cuadrículas, control de calidad visual con nota de 0 a 100 (contraste WCAG, márgenes, jerarquía), presentaciones editables en PowerPoint y paso de diseño a código.",
+   "porque": [
+    "Un kit de marca por cliente: cada web mantiene sus colores y tipografías.",
+    "Puntúa contraste y jerarquía antes de entregar.",
+    "Exporta presentaciones editables para enseñar propuestas."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis, licencia MIT",
+     "ok"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.23.3)",
+     "ko"
+    ],
+    [
+     "Necesita",
+     "Node.js 18+ y Chrome o Edge"
+    ],
+    [
+     "Tras instalar",
+     "Reinicia Hermes"
+    ]
+   ],
+   "cmd": "hermes plugins install kanvas-studio",
+   "fuente": "Catálogo de plugins de Hermes · github.com/ranggaoscar/kanvas-studio",
+   "encargo": "Dime qué tengo que actualizar para usar kanvas-studio (pide Hermes 0.23.3) y prepáralo para mañana."
+  },
+  "arachne-flow": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "arachne-flow",
+   "linea": "Lienzo visual para montar flujos con herramientas y MCP",
+   "meta": "Comunidad · Automatizaciones · Gratis",
+   "encaje": 85,
+   "proy": [
+    "Automatizaciones"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v1.1.0 · EmotionalThrifty",
+   "que": "Un lienzo dentro de Hermes Desktop para conectar herramientas de Hermes, herramientas MCP y llamadas a modelos en flujos con condiciones, bucles y vista previa de imagen, audio y vídeo. Trae doce plantillas y Hermes puede montar el flujo a partir de una descripción.",
+   "porque": [
+    "Ves tus automatizaciones como un diagrama, no como un prompt largo.",
+    "Puedes enseñárselas a un cliente y explicarlas en una llamada.",
+    "Bloquea por defecto las herramientas delicadas (terminal, escritura de archivos)."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis",
+     "ok"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.22)",
+     "ok"
+    ]
+   ],
+   "cmd": "hermes plugins install arachne-flow",
+   "fuente": "Catálogo de plugins de Hermes · github.com/EmotionalThrifty/arachne-flow"
+  },
+  "shorts-factory": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "shorts-factory",
+   "linea": "Vídeo vertical: audio, montaje y subtítulos palabra a palabra",
+   "meta": "Comunidad · Vídeo · Gratis",
+   "encaje": 84,
+   "proy": [
+    "Edición de vídeo"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v0.1.1 · skeptical-agency",
+   "que": "Herramientas para vídeos 9:16: normaliza el audio a −14 LUFS, une clips e imágenes sin fallos de montaje, crea subtítulos palabra a palabra y comprueba las zonas seguras de la miniatura.",
+   "porque": [
+    "Subtítulos palabra a palabra sin servicios de pago.",
+    "Audio al volumen que piden TikTok, Reels y Shorts.",
+    "Hojas de contacto para revisar el montaje antes de publicar."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis",
+     "ok"
+    ],
+    [
+     "Necesita",
+     "ffmpeg"
+    ]
+   ],
+   "cmd": "hermes plugins install shorts-factory",
+   "fuente": "Catálogo de plugins de Hermes · github.com/skeptical-agency/shorts-factory"
+  },
+  "cyoa-profile": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "cyoa-profile",
+   "linea": "Un profile.md que acompaña a tu CV",
+   "meta": "Comunidad · Perfil · Gratis",
+   "encaje": 80,
+   "proy": [
+    "Tu perfil"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v1.0.0 · Ben O’Hanlon",
+   "que": "Te ayuda a escribir un profile.md para acompañar tu CV: quien lo recibe lo pega en su propia IA y le pregunta por tu trabajo. Es una skill en Markdown, sin código.",
+   "porque": [
+    "Una forma distinta de presentarte a clientes y empresas que ya usan IA.",
+    "Tus proyectos se exploran con preguntas, no con un PDF.",
+    "Si quieres, genera también una web sencilla con tu perfil."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis",
+     "ok"
+    ],
+    [
+     "Tu Hermes",
+     "0.23.1 (pide 0.22.0)",
+     "ok"
+    ]
+   ],
+   "cmd": "hermes plugins install cyoa-profile",
+   "fuente": "Catálogo de plugins de Hermes · github.com/benohanlon/profile-md-template"
+  },
+  "sous-chef": {
+   "tipo": "plugin",
+   "kind": "Plugin de Hermes",
+   "titulo": "sous-chef",
+   "linea": "Edita vídeos cortando sobre la transcripción",
+   "meta": "Comunidad · Vídeo · Gratis",
+   "warnRow": "Probado sobre todo en Windows",
+   "encaje": 72,
+   "proy": [
+    "Edición de vídeo"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v1.0.0 · tonbistudio",
+   "warn": "Probado sobre todo en Windows. Necesita instalar el editor Sous Chef.",
+   "que": "Conecta Hermes con Sous Chef, un editor de vídeo local: cortas editando la transcripción, apruebas cortes de muletillas y silencios, y añades voz en off, zooms, rótulos, B‑roll, subtítulos y miniatura. Exporta con ffmpeg.",
+   "porque": [
+    "Pensado para vídeos grabados de pantalla: tutoriales y demos de tus proyectos.",
+    "Aprende de cómo terminas tú los cortes.",
+    "Nunca modifica el vídeo original."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis",
+     "ok"
+    ],
+    [
+     "Necesita",
+     "Editor Sous Chef (Node 22+, ffmpeg)"
+    ],
+    [
+     "macOS",
+     "Probado sobre todo en Windows",
+     "ko"
+    ]
+   ],
+   "cmd": "hermes plugins install sous-chef",
+   "fuente": "Catálogo de plugins de Hermes · github.com/tonbistudio/sous-chef"
+  },
+  "sitepeel": {
+   "tipo": "conector",
+   "kind": "Conector MCP",
+   "titulo": "sitepeel",
+   "linea": "El DESIGN.md, colores y tipografías de cualquier web pública",
+   "meta": "Conector · Webs · Cuenta gratis con cupo",
+   "encaje": 83,
+   "proy": [
+    "Webs para clientes"
+   ],
+   "gratis": true,
+   "conf": "Comunidad",
+   "by": "Comunidad · v1.1.0 · Sitepeel",
+   "que": "Conector MCP alojado: de cualquier web pública saca su DESIGN.md, colores, tipografías, imágenes y tecnología, y revisa si tiene aspecto genérico de «hecha con IA». Incluye una biblioteca de 409 DESIGN.md de marcas.",
+   "porque": [
+    "Partes en minutos de la web de referencia que te pasa el cliente.",
+    "Detecta el aspecto genérico antes de que lo note el cliente.",
+    "Encaja con los DESIGN.md que ya usas en tus webs."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Cuenta gratis con cupo"
+    ],
+    [
+     "Privacidad",
+     "Las llamadas van a sitepeel.dev"
+    ],
+    [
+     "Permisos",
+     "Solo lectura",
+     "ok"
+    ]
+   ],
+   "cmd": "hermes plugins install sitepeel",
+   "fuente": "Catálogo de plugins de Hermes · github.com/Josephbadigar/sitepeel"
+  },
+  "transcribe-so": {
+   "tipo": "conector",
+   "kind": "Conector MCP",
+   "titulo": "transcribe-so",
+   "linea": "Quién dijo qué, y cuándo, en un vídeo de YouTube",
+   "meta": "Conector · Vídeo · Necesita cuenta",
+   "encaje": 66,
+   "proy": [
+    "Edición de vídeo"
+   ],
+   "gratis": false,
+   "conf": "Comunidad",
+   "by": "Comunidad · transcribe.so",
+   "que": "Conector MCP alojado de transcribe.so: busca quién dijo qué y en qué segundo exacto de un vídeo de YouTube. Necesita iniciar sesión con una cuenta de transcribe.so.",
+   "porque": [
+    "Localiza citas exactas para tus montajes."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Necesita cuenta de transcribe.so"
+    ]
+   ],
+   "cmd": "hermes plugins install transcribe-so",
+   "fuente": "Catálogo de plugins de Hermes"
+  },
+  "upload-post": {
+   "tipo": "conector",
+   "kind": "Conector MCP",
+   "titulo": "upload-post",
+   "linea": "Publica y programa en TikTok, Instagram, LinkedIn y más",
+   "meta": "Conector · Redes · Necesita cuenta",
+   "encaje": 64,
+   "proy": [
+    "Tu perfil",
+    "Edición de vídeo"
+   ],
+   "gratis": false,
+   "conf": "Comunidad",
+   "by": "Comunidad · Upload-Post",
+   "que": "Conector MCP alojado de Upload-Post: publica, programa y analiza posts en TikTok, Instagram, YouTube, LinkedIn, X, Facebook, Threads y otras redes desde el chat.",
+   "porque": [
+    "Publicar tus vídeos en varias redes desde Hermes."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Necesita cuenta de Upload-Post"
+    ]
+   ],
+   "cmd": "hermes plugins install upload-post",
+   "fuente": "Catálogo de plugins de Hermes"
+  },
+  "claude-mcp-skills": {
+   "tipo": "funcion",
+   "kind": "Novedad de Claude · beta",
+   "titulo": "Los servidores MCP ya traen sus propias skills",
+   "corto": "Los MCP traen sus skills",
+   "linea": "Un conector puede llegar con su manual de uso incluido",
+   "meta": "Claude · Beta · Apps y automatización",
+   "encaje": 89,
+   "proy": [
+    "Apps con chat",
+    "Automatizaciones"
+   ],
+   "gratis": true,
+   "conf": "Oficial",
+   "by": "Anthropic · changelog de Claude",
+   "que": "En beta, un servidor MCP puede traer sus propias skills. Para miembros de Team y Enterprise que entran con /login, está apagado hasta que lo active un administrador.",
+   "porque": [
+    "Si publicas un conector para un cliente, empaquetas también cómo usarlo bien.",
+    "Menos instrucciones a mano en cada proyecto.",
+    "Es la misma idea de skills con la que ya trabajas en Hermes."
+   ],
+   "datos": [
+    [
+     "Estado",
+     "Beta"
+    ],
+    [
+     "Precio",
+     "Incluido en Claude",
+     "ok"
+    ]
+   ],
+   "fuente": "claude.com/changelog · «MCP servers now deliver skills»"
+  },
+  "claude-artifacts-apps": {
+   "tipo": "funcion",
+   "kind": "Novedad de Claude · beta",
+   "titulo": "Instala un artifact de Claude como app de escritorio",
+   "corto": "Artifacts como apps",
+   "linea": "Con su propio icono y ventana, en Mac o Windows",
+   "meta": "Claude · Beta · Mac y Windows",
+   "encaje": 86,
+   "proy": [
+    "Apps con chat",
+    "Webs para clientes"
+   ],
+   "gratis": true,
+   "conf": "Oficial",
+   "by": "Anthropic · changelog de Claude",
+   "que": "En beta: un artifact de Claude se instala como app de escritorio en Mac o Windows, con su icono y su ventana.",
+   "porque": [
+    "Prototipos para clientes que se abren como una app de verdad.",
+    "Ideal para demos de herramientas internas."
+   ],
+   "datos": [
+    [
+     "Estado",
+     "Beta"
+    ],
+    [
+     "Plataformas",
+     "Mac y Windows",
+     "ok"
+    ]
+   ],
+   "fuente": "claude.com/changelog · «Install Claude artifacts as apps»"
+  },
+  "claude-mcp-bg": {
+   "tipo": "funcion",
+   "kind": "Novedad de Claude",
+   "titulo": "Las herramientas MCP lanzan tareas en segundo plano",
+   "corto": "Tareas MCP en segundo plano",
+   "linea": "Claude recoge el resultado cuando está listo",
+   "meta": "Claude · Conectores · Automatización",
+   "encaje": 84,
+   "proy": [
+    "Automatizaciones"
+   ],
+   "gratis": true,
+   "conf": "Oficial",
+   "by": "Anthropic · changelog de Claude",
+   "que": "Con un conector que admite tareas, una llamada MCP puede iniciar una tarea en segundo plano en los chats nuevos de Claude y en Claude Code en la web. Claude recoge el resultado cuando termina.",
+   "porque": [
+    "Procesos largos (renders, exportaciones) sin bloquear la conversación.",
+    "Un patrón útil para las automatizaciones que montas para clientes."
+   ],
+   "datos": [
+    [
+     "Dónde",
+     "Chats nuevos de Claude y Claude Code en la web"
+    ]
+   ],
+   "fuente": "claude.com/changelog · «MCP tools start background tasks»"
+  },
+  "claude-design-cierre": {
+   "tipo": "aviso",
+   "kind": "Aviso con plazo",
+   "titulo": "La web de Claude Design cierra el 14 dic",
+   "corto": "Claude Design cierra su web",
+   "linea": "Pasa a vivir dentro de Claude: mueve o descarga tus proyectos",
+   "meta": "Claude · Aviso · 14 dic",
+   "encaje": 90,
+   "proy": [
+    "Webs para clientes"
+   ],
+   "conf": "Oficial",
+   "by": "Anthropic · changelog de Claude",
+   "warn": "Quedan 6 días: después, claude.ai/design deja de estar disponible.",
+   "que": "Claude Design ya vive dentro de Claude. La web independiente claude.ai/design cierra el 14 de diciembre: mueve o descarga tus proyectos antes de esa fecha.",
+   "porque": [
+    "Diseñas webs con Claude Design: no pierdas maquetas de clientes.",
+    "Tus enlaces a claude.ai/design dejarán de funcionar."
+   ],
+   "datos": [
+    [
+     "Fecha límite",
+     "14 dic 2026",
+     "ko"
+    ],
+    [
+     "Qué hacer",
+     "Mover o descargar proyectos"
+    ]
+   ],
+   "fuente": "claude.com/changelog · «Claude Design has moved into Claude»",
+   "cta": "Recordármelo el 12 dic"
+  },
+  "sonnet-46": {
+   "tipo": "aviso",
+   "kind": "Aviso",
+   "titulo": "Sonnet 4.6 sale hoy del selector de modelos",
+   "corto": "Sonnet 4.6 sale del selector",
+   "linea": "Tus chats pasan a Sonnet 5.5 al continuarlos",
+   "meta": "Claude · Aviso · Hoy",
+   "encaje": 70,
+   "proy": [
+    "Apps con chat"
+   ],
+   "conf": "Oficial",
+   "by": "Anthropic · changelog de Claude",
+   "que": "Desde el 8 de diciembre, Claude Sonnet 4.6 deja el selector en los planes Free, Pro, Max y Ultra, también en Claude Desktop y en el móvil. No se borra nada: al seguir un chat, pasa a Sonnet 5.5 o a tu modelo por defecto.",
+   "porque": [
+    "Si un proyecto dependía de cómo respondía Sonnet 4.6, revísalo con 5.5."
+   ],
+   "datos": [
+    [
+     "Desde",
+     "8 dic 2026"
+    ]
+   ],
+   "fuente": "claude.com/changelog · «Claude Sonnet 4.6 leaves the model selector»",
+   "cta": "Entendido"
+  },
+  "haiku-55": {
+   "tipo": "modelo",
+   "kind": "Modelo nuevo",
+   "titulo": "Claude Haiku 5.5",
+   "linea": "El modelo rápido de Claude: 1M de contexto y 128k de salida",
+   "meta": "Anthropic · 1 dic · API de pago",
+   "encaje": 82,
+   "proy": [
+    "Apps con chat"
+   ],
+   "conf": "Oficial",
+   "by": "Anthropic · 1 dic 2026",
+   "que": "El modelo de Anthropic para trabajo de alto volumen y baja latencia: ventana de 1M de tokens, hasta 128k de salida y pensamiento adaptativo con parámetro de esfuerzo. Está en la API, Amazon Bedrock, Google Cloud y Microsoft Foundry.",
+   "porque": [
+    "El chat de tus apps responde rápido aunque cargue mucho contexto.",
+    "Contexto largo para trabajar con todos los documentos de un cliente."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "API de pago"
+    ],
+    [
+     "Contexto",
+     "1M tokens · 128k de salida"
+    ]
+   ],
+   "fuente": "Notas de versión de Claude Platform · 1 dic 2026"
+  },
+  "fable-52": {
+   "tipo": "modelo",
+   "kind": "Modelo nuevo",
+   "titulo": "Claude Fable 5.2",
+   "linea": "Para razonamiento exigente y agentes de larga duración",
+   "meta": "Anthropic · 1 dic · 8 $ / 40 $ por M tokens",
+   "encaje": 61,
+   "proy": [
+    "Automatizaciones"
+   ],
+   "conf": "Oficial",
+   "by": "Anthropic · 1 dic 2026",
+   "que": "Modelo de Anthropic pensado para razonamiento exigente y trabajo agéntico de larga duración. Cuesta 8 $ por millón de tokens de entrada y 40 $ de salida.",
+   "porque": [
+    "Solo compensa en tareas largas y difíciles: para el día a día te basta con lo que usas."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "8 $ / 40 $ por millón de tokens"
+    ]
+   ],
+   "fuente": "Notas de versión de Claude Platform · 1 dic 2026"
+  },
+  "qwen4": {
+   "tipo": "modelo",
+   "kind": "Modelo abierto",
+   "titulo": "Qwen4‑35B‑A3B",
+   "linea": "Modelo abierto y multimodal con 1M de contexto",
+   "wl": "Abierto, multimodal, 1M de contexto",
+   "meta": "Alibaba · 4 dic · Gratis · Apache‑2.0",
+   "encaje": 87,
+   "proy": [
+    "Apps con chat",
+    "Edición de vídeo"
+   ],
+   "gratis": true,
+   "conf": "Oficial",
+   "by": "Alibaba Qwen · 4 dic 2026",
+   "que": "Modelo abierto de Alibaba con licencia Apache‑2.0: entiende texto, imagen y vídeo, tiene 1M de tokens de contexto y activa unos 3,8B de parámetros por token. Hay versiones GGUF y MLX para ejecutarlo en local.",
+   "porque": [
+    "Chat privado para documentos sensibles: nada sale de tu máquina.",
+    "Apache‑2.0: puedes usarlo en proyectos de clientes.",
+    "Lee vídeo e imagen: útil para revisar material de tus montajes."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "Gratis, pesos abiertos",
+     "ok"
+    ],
+    [
+     "Licencia",
+     "Apache‑2.0, uso comercial",
+     "ok"
+    ],
+    [
+     "Formatos",
+     "GGUF, MLX, BF16, FP8"
+    ],
+    [
+     "Ojo",
+     "Pide un Mac con bastante memoria"
+    ]
+   ],
+   "cmdT": "Descargar",
+   "cmd": "huggingface.co/Qwen/Qwen4-35B-A3B",
+   "fuente": "huggingface.co/Qwen/Qwen4-35B-A3B · blog de Hugging Face",
+   "encargo": "Comprueba si mi Mac puede mover Qwen4‑35B‑A3B en local (MLX) y prepara una prueba con el chat del despacho.",
+   "li": "Alibaba ha publicado Qwen4‑35B‑A3B con licencia Apache‑2.0: abierto, multimodal y con un millón de tokens de contexto. Para proyectos con documentos sensibles, poder montar el chat en local cambia la conversación con el cliente.",
+   "cli": "Hay un modelo nuevo y gratuito que puede funcionar en un ordenador propio: tus documentos no saldrían de la oficina."
+  },
+  "flux31": {
+   "tipo": "imagen",
+   "kind": "Modelo de imagen",
+   "titulo": "FLUX 3.1 Image",
+   "linea": "Imágenes generadas y editadas en unos 3 segundos",
+   "meta": "Black Forest Labs · 3 dic · desde 0,015 $",
+   "encaje": 84,
+   "proy": [
+    "Webs para clientes",
+    "Edición de vídeo"
+   ],
+   "conf": "Oficial",
+   "by": "Black Forest Labs · 3 dic 2026",
+   "que": "Modelo de imagen de Black Forest Labs: genera y edita en unos 3 segundos a 1 MP y llega a 4K. Edita por máscaras sin tocar el resto, cambia o traduce el texto de una imagen manteniendo la tipografía y mantiene coherentes productos y personas con varias referencias.",
+   "porque": [
+    "Imágenes para las webs de tus clientes con su producto real, coherentes entre sí.",
+    "Cambia los textos de carteles y banners sin rehacer la imagen.",
+    "Storyboards rápidos para tus vídeos."
+   ],
+   "datos": [
+    [
+     "Precio",
+     "0,015 $ (rápido) o 0,030 $ (calidad) por imagen de 1 MP"
+    ],
+    [
+     "Oferta",
+     "−50 % del 3 al 17 dic",
+     "ok"
+    ],
+    [
+     "Dónde",
+     "Image Studio y API de BFL"
+    ]
+   ],
+   "fuente": "bfl.ai/blog/flux-3-1 · notas de versión de BFL",
+   "encargo": "Calcula cuánto costarían 20 imágenes con FLUX 3.1 para la web de un cliente y espera mi OK antes de generar nada.",
+   "li": "FLUX 3.1 genera y edita imágenes en unos 3 segundos y puede cambiar el texto de un cartel manteniendo la tipografía. Para webs de clientes con su producto real, acorta mucho el camino de la idea a la maqueta.",
+   "cli": "Puedo generar imágenes con tu producto real en segundos y cambiar los textos de banners sin rehacerlos."
+  }
+ },
+ "proyectos": [
+  {
+   "n": "Webs para clientes",
+   "stack": [
+    "Hermes",
+    "Claude Design",
+    "Netlify"
+   ],
+   "ids": [
+    "design-review",
+    "kanvas-studio",
+    "flux31",
+    "sitepeel"
+   ]
+  },
+  {
+   "n": "Edición de vídeo",
+   "stack": [
+    "ffmpeg",
+    "HyperFrames"
+   ],
+   "ids": [
+    "hype",
+    "klieg",
+    "shorts-factory",
+    "sous-chef"
+   ]
+  },
+  {
+   "n": "App con chat para un despacho",
+   "key": "Apps con chat",
+   "stack": [
+    "Supabase",
+    "Claude API"
+   ],
+   "ids": [
+    "claude-mcp-skills",
+    "qwen4",
+    "haiku-55"
+   ]
+  },
+  {
+   "n": "Automatizaciones",
+   "stack": [
+    "Rutinas de Hermes",
+    "Webhooks"
+   ],
+   "ids": [
+    "hermes-1",
+    "arachne-flow",
+    "claude-mcp-bg"
+   ]
+  }
+ ],
+ "hoychips": [
+  [
+   "Todo",
+   null
+  ],
+  [
+   "Webs",
+   "Webs para clientes"
+  ],
+  [
+   "Vídeo",
+   "Edición de vídeo"
+  ],
+  [
+   "Apps y chat",
+   "Apps con chat"
+  ],
+  [
+   "Automatización",
+   "Automatizaciones"
+  ]
+ ],
+ "hoy": {
+  "pool": [
+   "design-review",
+   "hype",
+   "qwen4",
+   "klieg",
+   "kanvas-studio",
+   "flux31",
+   "arachne-flow",
+   "claude-mcp-skills",
+   "claude-artifacts-apps",
+   "sitepeel",
+   "claude-mcp-bg",
+   "shorts-factory"
+  ],
+  "hero": {
+   "id": "hermes-1",
+   "chip": "Imprescindible",
+   "fuente": "Hermes",
+   "cuando": "hace 18 min",
+   "titulo": "Hermes 1.0 «Olympus» ya está aquí",
+   "texto": "Nuevo Desktop y Webapp, conectores MCP desde una sola pantalla y un catálogo de plugins casi tres veces más grande.",
+   "puntos": [
+    "Tus rutinas dejan sus resultados en una Bandeja",
+    "Con /mcp enciendes y apagas herramientas de cada conector",
+    "Los subagentes retoman el trabajo tras una caída"
+   ],
+   "pie": "Tienes la 0.23.1",
+   "boton": "Ver novedades"
+  },
+  "plazo": {
+   "id": "claude-design-cierre",
+   "chip": "Quedan 6 días",
+   "meta": "Claude · aviso con plazo",
+   "titulo": "La web de Claude Design cierra el 14 dic",
+   "texto": "Claude Design pasa a vivir dentro de Claude. Mueve o descarga tus proyectos de claude.ai/design antes de esa fecha.",
+   "recordar": "Recordármelo el 12 dic",
+   "dia": "12 dic"
+  },
+  "gratis": [
+   [
+    "klieg",
+    "Gratis"
+   ],
+   [
+    "kanvas-studio",
+    "Gratis · MIT"
+   ]
+  ]
+ },
+ "radar": {
+  "plugins": [
+   "design-review",
+   "hype",
+   "klieg",
+   "kanvas-studio",
+   "arachne-flow",
+   "shorts-factory",
+   "cyoa-profile",
+   "sous-chef"
+  ],
+  "conectores": [
+   "sitepeel",
+   "transcribe-so",
+   "upload-post"
+  ],
+  "funciones": [
+   "hermes-1",
+   "claude-mcp-skills",
+   "claude-artifacts-apps",
+   "claude-mcp-bg"
+  ]
+ },
+ "radarinfo": {
+  "plugins": "524 plugins nuevos en el catálogo de Hermes desde el 19 nov."
+ },
+ "noticias": {
+  "destacada": {
+   "id": "flux31",
+   "meta": "Black Forest Labs · 3 dic",
+   "titulo": "FLUX 3.1: imágenes generadas y editadas en unos 3 segundos",
+   "texto": "Edita por máscaras sin tocar el resto, cambia o traduce el texto de una imagen manteniendo la tipografía y llega a 4K. En rankings externos queda por encima de Nano Banana 2.1, según BFL.",
+   "chips": [
+    "Webs",
+    "Vídeo",
+    "Desde 0,015 $/imagen · −50 % hasta el 17 dic"
+   ]
+  },
+  "todo": [
+   "qwen4",
+   "haiku-55",
+   "sonnet-46",
+   "fable-52"
+  ],
+  "modelos": [
+   "qwen4",
+   "flux31",
+   "haiku-55",
+   "fable-52"
+  ],
+  "gratis": [
+   "qwen4",
+   "design-review",
+   "klieg",
+   "kanvas-studio"
+  ],
+  "investigacion": []
+ },
+ "widgets": [
+  "design-review",
+  "hype",
+  "qwen4"
+ ],
+ "qa": [
+  {
+   "k": "subs",
+   "q": "¿Hay algo nuevo para subtitular vídeos gratis?",
+   "a": "Dos plugins nuevos de Hermes, sin cuentas de pago:",
+   "ids": [
+    "shorts-factory",
+    "sous-chef"
+   ],
+   "src": "Fuente: catálogo de plugins de Hermes, 8 dic."
+  },
+  {
+   "k": "rut",
+   "q": "¿Qué cambia Hermes 1.0 en mis rutinas?",
+   "a": "Los resultados de las rutinas que programas desde el Desktop o la Webapp llegan a una Bandeja nueva, con no leídos, y puedes responder para seguir la conversación.",
+   "ids": [
+    "hermes-1"
+   ],
+   "src": "Fuente: notas de Hermes v1.0.0, 8 dic."
+  },
+  {
+   "k": "priv",
+   "q": "Un modelo abierto para un chat privado",
+   "a": "Qwen4‑35B‑A3B: Apache‑2.0, multimodal y con 1M de contexto. Hay versiones GGUF y MLX para correrlo en local.",
+   "ids": [
+    "qwen4"
+   ],
+   "src": "Fuente: Hugging Face, 4 dic."
+  },
+  {
+   "k": "free",
+   "q": "Lo gratis de esta semana",
+   "a": "Cuatro cosas gratis que encajan con tus proyectos:",
+   "ids": [
+    "design-review",
+    "klieg",
+    "kanvas-studio",
+    "qwen4"
+   ],
+   "src": "Fuente: catálogo de Hermes y Hugging Face."
+  }
+ ]
+}
