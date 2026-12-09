@@ -172,6 +172,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);out
 .ring b{position:relative;font-family:var(--sfr);font-weight:600;font-variant-numeric:tabular-nums;color:var(--label);letter-spacing:-.3px}
 
 .foot{font:400 12.5px/17px var(--sf);color:var(--label3);margin:10px 6px 0;letter-spacing:-.1px;text-wrap:pretty}
+.toast{position:absolute;left:50%;top:calc(var(--st) + 8px);z-index:300;display:flex;align-items:center;gap:8px;max-width:calc(100% - 40px);height:42px;padding:0 18px 0 14px;border-radius:21px;background:var(--surface2);color:var(--label);font:600 15px/1 var(--sf);letter-spacing:-.25px;white-space:nowrap;box-shadow:0 12px 32px -10px rgba(0,0,0,.5),0 0 0 .5px var(--sep);opacity:0;transform:translate(-50%,-10px);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.tile.ok{background:var(--freeSoft);color:var(--free)}
+.srow .grow{flex:1;min-width:0}
+#pushg .srow:first-child{padding-left:12px}
+#pushBtn:disabled{opacity:.6}
+.srow[hidden],.btn[hidden]{display:none}
 
 /* ---------- Hoy ---------- */
 .sumrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -613,6 +622,13 @@ body.app .only-app{display:block}
           <div class="sheet on" style="top:calc(var(--st) + 4px);max-height:none;border-radius:38px 38px 0 0;padding-bottom:30px;z-index:2">
             <div class="grab"></div>
             <div class="shh"><span style="min-width:72px"></span><b>Avisos</b><button class="link strong" data-go="hoy">OK</button></div>
+            <div class="shl">En este iPhone</div>
+            <div class="group" style="margin-top:0" id="pushg">
+              <div class="srow"><span class="tile sm" id="pushic"><i data-ic="bell"></i></span><div class="lbl grow"><span id="pushT">Avisos de Vigía</span><small id="pushS">Llegan aunque esté cerrada.</small></div><button class="btn sm pri" id="pushBtn">Activar</button></div>
+              <div class="srow tap" id="pushLink" hidden><div class="lbl grow"><span id="pushLinkT">Vincular con tu Hermes</span><small id="pushLinkS">Se abre WhatsApp con el código: dale a enviar.</small></div><i data-ic="chevR" class="chevw"></i></div>
+              <div class="srow tap" id="pushCopy" hidden><span>Copiar el código</span><i data-ic="copy" class="chevw"></i></div>
+            </div>
+            <p class="foot">Los envía Hermes desde tu Mac. iOS no deja que una web se salte la Concentración: si los quieres siempre, permite Vigía en ese modo.</p>
             <div class="shl">Así te llegará</div>
             <div class="preview"><div class="ntc" style="--nt:var(--surface);--ntInk:var(--label);--ntInk2:var(--label2);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none"><span class="ap" data-icon="vigia38"></span><div class="bd"><div class="lv"><i data-ic="clock"></i>Imprescindible</div><div class="hd"><b>Hermes 1.0 «Olympus» ya está aquí</b><time>ahora</time></div><p>Tienes la 0.23.1. Trae una Bandeja para tus rutinas y /mcp para tus conectores.</p></div></div></div>
             <div class="shl">Imprescindible</div>
@@ -706,20 +722,21 @@ body.app .only-app{display:block}
           <div class="shl">Encargo</div>
           <div class="shtext" id="sendtext" contenteditable="true" spellcheck="false"></div>
           <div class="group">
-            <div class="srow"><span>Proyecto</span><span class="val" id="sendproj">Webs para clientes ›</span></div>
+            <div class="srow tap" id="sendprojrow"><span>Proyecto</span><span class="val" id="sendproj">Webs para clientes ›</span></div>
             <div class="srow"><span>Cuándo</span><div class="seg mini" id="whenseg"><button class="on">Ahora</button><button>Esta noche</button></div></div>
-            <div class="srow"><div class="lbl">Perfil de pruebas<small>No toca tu Hermes principal</small></div><span class="sw on"></span></div>
+            <div class="srow"><div class="lbl">Perfil de pruebas<small>No toca tu Hermes principal</small></div><span class="sw on" id="swTest"></span></div>
           </div>
-          <p class="foot">Verás el progreso en la Isla dinámica. Nada se instala en tu perfil principal sin tu OK.</p>
+          <p class="foot">Se abre tu chat con Hermes en WhatsApp con el encargo ya escrito: solo tienes que darle a enviar. Te contesta allí y no instala nada sin tu OK.</p>
         </div>
         <div class="sheet" id="sheet-tell">
           <div class="grab"></div>
-          <div class="shh"><button class="link" data-close>Cancelar</button><b>Cuéntalo</b><button class="link strong" data-close id="copytell">Copiar</button></div>
+          <div class="shh"><button class="link" data-close>Cancelar</button><b>Cuéntalo</b><button class="link strong" id="copytell">Copiar</button></div>
           <div class="seg" id="tellseg" style="margin-top:0"><button class="on" data-v="li">Post de LinkedIn</button><button data-v="cli">Para un cliente</button></div>
           <div class="shtext" id="telltext" contenteditable="true" spellcheck="false"></div>
           <p class="foot">Escrito con tu tono a partir de tus últimos posts. Solo dirá «lo he probado» cuando lo marques como probado.</p>
         </div>
 
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <div class="homeind"></div>
       </div>
     </div>
@@ -925,11 +942,11 @@ var NOTES={
  lock:['Pantalla de bloqueo','Tres niveles de aviso. <b>Imprescindible</b>: Time Sensitive, uno al día como mucho, solo con encaje 90+ o con plazo. <b>Para ti</b>: agrupados por tema, tres al día como mucho. <b>Resumen</b>: entra en el Resumen programado de iOS a las 9:00 y a las 19:00.','Cada aviso dice qué es, para qué proyecto y por qué ahora. Al mantenerlo pulsado: Guardar, Enviar a Hermes o «No me interesa», que entrena el filtro.'],
  hoy:['Hoy','Un resumen que se acaba. Primero lo imprescindible, luego lo que tiene fecha y después lo que encaja con tus proyectos. Al final, «Estás al día»: sin scroll infinito.','El <b>encaje</b> (0–100) mide cuánto sirve cada novedad para tus proyectos, tu stack y tu versión de Hermes. «Escuchar» lee el resumen en 3 minutos.'],
  radar:['Radar','Plugins, conectores y funciones nuevas de Hermes y Claude. Desde el 19 nov han entrado <b>524 plugins</b> al catálogo de Hermes: Vigía los revisa y enseña los que encajan.','Cada fila marca la confianza (Oficial, Verificado, Comunidad) y si funciona con tu versión de Hermes. Prueba el filtro «Oficiales»: muestra el estado vacío.'],
- detalle:['Ficha','Cada ficha responde a cuatro preguntas: <b>qué es</b>, <b>por qué a ti</b>, <b>cuánto cuesta</b> y <b>qué hago ahora</b>.','«Enviar a Hermes» manda el encargo a tu agente («pruébalo en un perfil de pruebas») y su progreso aparece en la Isla dinámica. «Cuéntalo» prepara un post o una explicación para un cliente.'],
+ detalle:['Ficha','Cada ficha responde a cuatro preguntas: <b>qué es</b>, <b>por qué a ti</b>, <b>cuánto cuesta</b> y <b>qué hago ahora</b>.','«Enviar a Hermes» abre tu chat con Hermes en WhatsApp con el encargo ya escrito («pruébalo en un perfil de pruebas»): le das a enviar y te contesta allí. «Cuéntalo» prepara un post o una explicación para un cliente y lo copia.'],
  noticias:['Noticias','Modelos nuevos, herramientas gratis e investigación, siempre con fuente original y fecha.','«Gratis» significa gratis de verdad: licencia, límites y si se puede usar con clientes. Si no hay nada que encaje, lo dice: prueba «Ciencia».'],
  proyectos:['Proyectos','Los proyectos del cliente son el filtro: webs, vídeo, apps con chat y automatizaciones. Se describen con palabras o enlazando la carpeta de Hermes.','«Tu perfil» convierte lo que pruebas en contenido para LinkedIn y lleva al día su stack.'],
  preguntar:['Preguntar','Pregunta en lenguaje natural sobre todo lo que Vigía ha visto. Responde solo con fichas comprobadas y enlaza la fuente.','Búsqueda al estilo de iOS 26–27: el campo abajo, al alcance del pulgar, y la barra de pestañas recogida.'],
- avisos:['Avisos','El cliente decide cuánto ruido quiere: umbral de encaje, máximos diarios, horario de silencio y temas.','Por defecto, pocos avisos y buenos. Si ignora tres seguidos de un tema, Vigía le propone pasarlo al resumen.'],
+ avisos:['Avisos','El cliente decide cuánto ruido quiere: umbral de encaje, máximos diarios, horario de silencio y temas.','Por defecto, pocos avisos y buenos. Si ignora tres seguidos de un tema, Vigía le propone pasarlo al resumen.','En el iPhone, «Activar» pide permiso y se vincula con Hermes por WhatsApp. Desde ahí los avisos llegan de verdad, con el icono de Vigía.'],
  widgets:['Widgets y Live Activity','Widget «Hoy para ti», plazos en la pantalla de inicio y una Live Activity mientras Hermes prueba algo que le mandaste desde la app.','Todo respeta el regulador de Liquid Glass de iOS 27: cambia abajo a «Tintado».']
 };
 var ORDER=['lock','hoy','radar','detalle','noticias','proyectos','preguntar','avisos','widgets'];
@@ -1070,7 +1087,7 @@ function closeSheets(){ $$('.sheet').forEach(function(s){ if(s.id) s.classList.r
 function openSheet(kind){
   var it=I[curItem];
   if(kind==='remind'){ var b=$('#ctaMain span'); b.textContent=it.cta==='Entendido'?'Hecho':'Te lo recordaré el 12 dic'; return; }
-  if(kind==='send'){ $('#sendtext').textContent=it.encargo||('Revisa «'+it.titulo+'» y dime si encaja con mis proyectos.'); $('#sendproj').textContent=(it.proy[0]||'General')+' ›'; }
+  if(kind==='send'){ $('#sendtext').textContent=it.encargo||('Revisa «'+it.titulo+'» y dime si encaja con mis proyectos.'); setProj(0); }
   if(kind==='tell'){ tellMode='li'; $$('#tellseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')==='li');}); fillTell(); }
   $('#dimmer').classList.add('on'); $('#sheet-'+kind).classList.add('on');
 }
@@ -1083,6 +1100,83 @@ function goLive(){
   $('#ilR').innerHTML='<span class="pg">1/4</span>';
   isl.classList.add('live'); islandVis();
   setTimeout(function(){ $('#ilR').innerHTML='<span class="pg">2/4</span>'; },1800);
+}
+
+/* ---------- avisos de verdad (Web Push) y «Enviar a Hermes» por WhatsApp ---------- */
+var VAPID='BNyQ4m3w_oa1dStCJokjk1s7RzM-wMWa4i74NJ2oMiZWvnJ0Ie-AxDUkvsGw_3NeO3TBJkkWatH6sOQ9g-NYEaI';
+var VWEB='https://criistii7.github.io/vigia/';
+var pushSt='', pushSub=null, swReg=null, toastT=null, projIdx=0;
+function toast(msg,ic){ var t=$('#toast'); t.innerHTML=(ic||IC.check)+'<span>'+esc(msg)+'</span>'; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('on'); },2400); }
+function abrirFuera(url){ var a=document.createElement('a'); a.href=url; a.rel='noopener'; a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },0); }
+function abrirWA(texto){ abrirFuera('whatsapp://send?text='+encodeURIComponent(texto)); }
+function copiar(texto,ok){
+  function viejo(){ var ta=document.createElement('textarea'); ta.value=texto; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,texto.length); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(texto).then(function(){ toast(ok); },function(){ viejo(); toast(ok); });
+  else { viejo(); toast(ok); }
+}
+function b64uBytes(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; var b=atob(t), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+function b64uTexto(t){ var by=new TextEncoder().encode(t), r=''; for(var i=0;i<by.length;i++) r+=String.fromCharCode(by[i]); return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function disp(){ var ua=navigator.userAgent; return /iPad/.test(ua)?'iPad':/iPhone/.test(ua)?'iPhone':'navegador'; }
+function pushCode(sub){ var j=sub.toJSON?sub.toJSON():sub; return 'VIGIA1.'+b64uTexto(JSON.stringify({e:j.endpoint,k:j.keys.p256dh,a:j.keys.auth,d:disp(),v:1})); }
+function pushMgr(){ return window.pushManager||(swReg&&swReg.pushManager)||null; }
+function vincSt(){ try{ return localStorage.getItem('vigia-vinc')||''; }catch(e){ return ''; } }
+function pushRender(st,info){
+  pushSt=st;
+  var v=vincSt(), on=st==='on', T='Avisos de Vigía', S='Llegan aunque esté cerrada.', B='Activar';
+  if(st==='safari') S='Primero: Compartir › Añadir a pantalla de inicio. Luego ábrela desde el icono.';
+  if(st==='nosoporte') S='Este iPhone no los admite: necesita iOS 16.4 o posterior.';
+  if(st==='denegado') S='Bloqueados. Actívalos en Ajustes › Notificaciones › Vigía.';
+  if(st==='pidiendo') B='Activando…';
+  if(st==='error'){ S='No se pudieron activar'+(info?': '+info:'')+'.'; B='Reintentar'; }
+  if(on){ T='Avisos activados'; S= v==='ok'?'Llegan aunque esté cerrada.':v==='enviado'?'Cuando Hermes los registre, te llegará un aviso de prueba.':'Falta un paso: vincúlalos con tu Hermes.'; }
+  $('#pushT').textContent=T; $('#pushS').textContent=S;
+  var b=$('#pushBtn'); b.textContent=B; b.hidden=!(st==='off'||st==='pidiendo'||st==='error'||st==='mac'); b.disabled=st==='pidiendo';
+  var ic=$('#pushic'); ic.classList.toggle('ok',on); ic.innerHTML=on?IC.check:IC.bell;
+  $('#pushLink').hidden=!on; $('#pushCopy').hidden=!on;
+  $('#pushLinkT').textContent= v==='ok'?'Vinculados con tu Hermes':'Vincular con tu Hermes';
+  $('#pushLinkS').textContent= v==='ok'?'Hecho. Repítelo si cambias de iPhone.':'Se abre WhatsApp con el código: dale a enviar.';
+}
+function pushInit(){
+  if(!APP){ pushRender('mac'); return; }
+  if(!INST){ pushRender('safari'); return; }
+  var declar=!!window.pushManager, swOk=('serviceWorker' in navigator)&&('PushManager' in window);
+  if(!('Notification' in window)||(!declar&&!swOk)){ pushRender('nosoporte'); return; }
+  if(Notification.permission==='denied'){ pushRender('denegado'); return; }
+  if(pushSt!=='on') pushRender('off');
+  var listo= declar||swReg ? Promise.resolve() : navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ swReg=r; });
+  listo.then(function(){ var m=pushMgr(); return m?m.getSubscription():null; })
+       .then(function(sub){ pushSub=sub||null; pushRender(pushSub?'on':'off'); })
+       .catch(function(){ if(pushSt!=='on') pushRender('off'); });
+}
+function pushActivar(){
+  if(pushSt==='mac'){ toast('Actívalos desde Vigía en tu iPhone',IC.bell); return; }
+  var m=pushMgr(); if(!m){ pushRender('error','espera un segundo y vuelve a tocar'); return; }
+  pushRender('pidiendo');
+  m.subscribe({userVisibleOnly:true,applicationServerKey:b64uBytes(VAPID)}).then(function(sub){
+    pushSub=sub; try{ localStorage.removeItem('vigia-vinc'); }catch(e){}
+    pushRender('on'); toast('Avisos activados');
+  }).catch(function(err){
+    var d=('Notification' in window)&&Notification.permission==='denied';
+    pushRender(d?'denegado':'error', d?'':(err&&err.name==='NotAllowedError'?'no diste permiso':((err&&err.message)||'')));
+  });
+}
+function pushVincular(){
+  if(!pushSub) return;
+  var msg='Hermes: activa los avisos de Vigía en mi '+disp()+'.\nEjecuta: ~/vigia-app/.venv/bin/python -I ~/vigia-app/scripts/avisos.py registrar '+pushCode(pushSub);
+  try{ localStorage.setItem('vigia-vinc','enviado'); }catch(e){}
+  pushRender('on'); abrirWA(msg);
+}
+function projList(){ var it=I[curItem], base=(it.proy&&it.proy.length)?it.proy:['General'], L=[]; base.concat(PROJ.map(function(x){return x.n;}),['General']).forEach(function(n){ if(L.indexOf(n)<0) L.push(n); }); return L; }
+function setProj(i){ var L=projList(); projIdx=(i+L.length)%L.length; $('#sendproj').textContent=L[projIdx]+' ›'; }
+function encargoTexto(){
+  var it=I[curItem], noche=$$('#whenseg button')[1].classList.contains('on'), pruebas=$('#swTest').classList.contains('on');
+  var L=['Desde Vigía · '+it.titulo+' ('+(it.kind||'Novedad')+')', ($('#sendtext').innerText||'').trim(), 'Proyecto: '+projList()[projIdx], noche?'Cuándo: esta noche. Prográmalo para las 23:00 y avísame al terminar.':'Cuándo: ahora.'];
+  if(pruebas) L.push('Hazlo en un perfil de pruebas, no en mi Hermes principal.');
+  L.push('No instales ni publiques nada sin mi OK.');
+  if(it.cmd) L.push('Comando indicado: '+it.cmd);
+  if(it.fuente) L.push('Fuente: '+it.fuente);
+  L.push('Ficha: '+VWEB+'?s=detalle&item='+encodeURIComponent(curItem));
+  return L.filter(Boolean).join('\n');
 }
 
 /* ---------- panel ---------- */
@@ -1101,12 +1195,17 @@ function setCtl(c,v){ phone.setAttribute('data-'+c,v); try{localStorage.setItem(
 phone.addEventListener('click',function(e){
   var t=e.target;
   if(t.closest('#a2hsX')){ $('#a2hs').classList.add('gone'); try{localStorage.setItem('vigia-a2hs','off');}catch(err){} return; }
+  if(t.closest('#pushBtn')){ pushActivar(); return; }
+  if(t.closest('#pushLink')){ pushVincular(); return; }
+  if(t.closest('#pushCopy')){ if(pushSub) copiar(pushCode(pushSub),'Código copiado'); return; }
+  if(t.closest('#copytell')){ copiar(($('#telltext').innerText||'').trim(),'Copiado'); closeSheets(); return; }
+  if(t.closest('#sendprojrow')){ setProj(projIdx+1); return; }
   var sv=t.closest('.save'); if(sv){ e.stopPropagation(); var on=!sv.classList.contains('saved'); sv.classList.toggle('saved',on); sv.innerHTML=on?IC.bookmarkF:IC.bookmark; return; }
   var sw=t.closest('.sw'); if(sw){ sw.classList.toggle('on'); if(sw.id==='swTheme') setCtl('theme',sw.classList.contains('on')?'light':'dark'); if(sw.id==='swGlass') setCtl('glass',sw.classList.contains('on')?'tinted':'clear'); return; }
-  if(t.closest('[data-copy]')){ var cb=t.closest('[data-copy]'); cb.innerHTML=IC.check; cb.style.color='var(--free)'; return; }
+  if(t.closest('[data-copy]')){ var cb=t.closest('[data-copy]'), cd=cb.parentNode.querySelector('code'); copiar(cd?cd.textContent:'','Comando copiado'); cb.innerHTML=IC.check; cb.style.color='var(--free)'; return; }
   if(t.closest('[data-close]')){ closeSheets(); return; }
   if(t.closest('#dimmer')){ closeSheets(); return; }
-  if(t.closest('#dosend')){ closeSheets(); goLive(); return; }
+  if(t.closest('#dosend')){ var tx=encargoTexto(); closeSheets(); abrirWA(tx); toast('Abriendo tu chat con Hermes',IC.send); return; }
   var sh=t.closest('[data-sheet]'); if(sh){ openSheet(sh.getAttribute('data-sheet')); return; }
   var tf=t.closest('[data-tellfor]'); if(tf){ curItem=tf.getAttribute('data-tellfor'); openSheet('tell'); return; }
   var tsb=t.closest('#tellseg button'); if(tsb){ tellMode=tsb.getAttribute('data-v'); $$('#tellseg button').forEach(function(b){b.classList.toggle('on',b===tsb);}); fillTell(); return; }
@@ -1161,6 +1260,9 @@ var s0=P.get('s')||'hoy';
 if(s0==='detalle') openDetail(P.get('item')||'design-review'); else show(s0);
 if(P.get('sheet')) openSheet(P.get('sheet'));
 if(P.get('live')==='1') goLive();
+if(P.get('vinculado')==='1'){ try{ localStorage.setItem('vigia-vinc','ok'); }catch(e){} setTimeout(function(){ toast('Vinculado con tu Hermes'); },500); }
+pushInit();
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&APP) pushInit(); });
 var y=+P.get('y'); if(y){ var sc=$('#s-'+cur+' .scroll'); if(sc){ sc.scrollTop=y; $('#s-'+cur).classList.toggle('scrolled',y>40);} }
 
 /* escala del dispositivo dentro del chat */
